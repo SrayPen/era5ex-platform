@@ -17,7 +17,7 @@ from .models import FileAsset, IndexRecord
 from .tiles import parse_tile
 
 
-DEFAULT_CATALOG_URL = "https://era5-ex.org/catalog/catalog.json"
+DEFAULT_CATALOG_URL = "https://era5-explorer.pengshilei10.chatgpt.site/catalog/"
 CATALOG_ENV = "ERA5EX_CATALOG_URL"
 
 

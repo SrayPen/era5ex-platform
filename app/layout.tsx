@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://era5-ex.openai.site"),
+  metadataBase: new URL("https://era5-explorer.pengshilei10.chatgpt.site"),
   title: {
     default: "ERA5—EX | Extreme climate, indexed",
     template: "%s | ERA5—EX",
