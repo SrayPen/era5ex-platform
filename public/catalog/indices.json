@@ -1,0 +1,3961 @@
+{
+  "dataset_id": "era5-ex",
+  "dataset_version": "1.0",
+  "catalog_version": "1.0.0",
+  "license": {
+    "name": "CC BY 4.0",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "doi": "10.6084/m9.figshare.31812172",
+  "doi_url": "https://doi.org/10.6084/m9.figshare.31812172",
+  "version_doi": "10.6084/m9.figshare.31812172.v3",
+  "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3",
+  "time_range": {
+    "start": "1950-01-01",
+    "end": "2025-12-31",
+    "start_year": 1950,
+    "end_year": 2025,
+    "annual_steps": 76,
+    "monthly_steps": 912
+  },
+  "baseline_period": "1961-1990",
+  "common_caveats": [
+    "Temperature percentile thresholds use the 1961-1990 baseline and a centred +/-2-day calendar-day window.",
+    "Precipitation percentile thresholds are pooled from wet days (precipitation at least 1 mm) in 1961-1990.",
+    "Ocean and no-data cells are encoded as NaN."
+  ],
+  "indices": [
+    {
+      "id": "TXx",
+      "short_name": "TXx",
+      "title": "Maximum daily maximum temperature",
+      "display_name": "Maximum daily maximum temperature",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Maximum of daily maximum temperature over the reporting period.",
+      "definitions": {
+        "annual": "Maximum of daily maximum temperature over the reporting period.",
+        "monthly": "Maximum of daily maximum temperature over the reporting period."
+      },
+      "definition_class": "monthly_standard",
+      "units": "degC",
+      "recombines_to_annual_by": "max",
+      "recombination": "max",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "TXx",
+          "variable_name": "TXx",
+          "file_id": "annual:TXx",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "TXx",
+          "variable_name": "TXx",
+          "file_id": "monthly:TXx",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "TXn",
+      "short_name": "TXn",
+      "title": "Minimum daily maximum temperature",
+      "display_name": "Minimum daily maximum temperature",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Minimum of daily maximum temperature over the reporting period.",
+      "definitions": {
+        "annual": "Minimum of daily maximum temperature over the reporting period.",
+        "monthly": "Minimum of daily maximum temperature over the reporting period."
+      },
+      "definition_class": "monthly_standard",
+      "units": "degC",
+      "recombines_to_annual_by": "min",
+      "recombination": "min",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "TXn",
+          "variable_name": "TXn",
+          "file_id": "annual:TXn",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "TXn",
+          "variable_name": "TXn",
+          "file_id": "monthly:TXn",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "TNx",
+      "short_name": "TNx",
+      "title": "Maximum daily minimum temperature",
+      "display_name": "Maximum daily minimum temperature",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Maximum of daily minimum temperature over the reporting period.",
+      "definitions": {
+        "annual": "Maximum of daily minimum temperature over the reporting period.",
+        "monthly": "Maximum of daily minimum temperature over the reporting period."
+      },
+      "definition_class": "monthly_standard",
+      "units": "degC",
+      "recombines_to_annual_by": "max",
+      "recombination": "max",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "TNx",
+          "variable_name": "TNx",
+          "file_id": "annual:TNx",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "TNx",
+          "variable_name": "TNx",
+          "file_id": "monthly:TNx",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "TNn",
+      "short_name": "TNn",
+      "title": "Minimum daily minimum temperature",
+      "display_name": "Minimum daily minimum temperature",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Minimum of daily minimum temperature over the reporting period.",
+      "definitions": {
+        "annual": "Minimum of daily minimum temperature over the reporting period.",
+        "monthly": "Minimum of daily minimum temperature over the reporting period."
+      },
+      "definition_class": "monthly_standard",
+      "units": "degC",
+      "recombines_to_annual_by": "min",
+      "recombination": "min",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "TNn",
+          "variable_name": "TNn",
+          "file_id": "annual:TNn",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "TNn",
+          "variable_name": "TNn",
+          "file_id": "monthly:TNn",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "TX90p",
+      "short_name": "TX90p",
+      "title": "Warm days",
+      "display_name": "Warm days",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Percentage of days with daily maximum temperature above its calendar-day 90th-percentile threshold.",
+      "definitions": {
+        "annual": "Percentage of days with daily maximum temperature above its calendar-day 90th-percentile threshold.",
+        "monthly": "Percentage of days with daily maximum temperature above its calendar-day 90th-percentile threshold."
+      },
+      "definition_class": "monthly_standard",
+      "units": "%",
+      "recombines_to_annual_by": "daymean",
+      "recombination": "daymean",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "TX90p",
+          "variable_name": "TX90p",
+          "file_id": "annual:TX90p",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "TX90p",
+          "variable_name": "TX90p",
+          "file_id": "monthly:TX90p",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "TX10p",
+      "short_name": "TX10p",
+      "title": "Cool days",
+      "display_name": "Cool days",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Percentage of days with daily maximum temperature below its calendar-day 10th-percentile threshold.",
+      "definitions": {
+        "annual": "Percentage of days with daily maximum temperature below its calendar-day 10th-percentile threshold.",
+        "monthly": "Percentage of days with daily maximum temperature below its calendar-day 10th-percentile threshold."
+      },
+      "definition_class": "monthly_standard",
+      "units": "%",
+      "recombines_to_annual_by": "daymean",
+      "recombination": "daymean",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "TX10p",
+          "variable_name": "TX10p",
+          "file_id": "annual:TX10p",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "TX10p",
+          "variable_name": "TX10p",
+          "file_id": "monthly:TX10p",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "TN90p",
+      "short_name": "TN90p",
+      "title": "Warm nights",
+      "display_name": "Warm nights",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Percentage of days with daily minimum temperature above its calendar-day 90th-percentile threshold.",
+      "definitions": {
+        "annual": "Percentage of days with daily minimum temperature above its calendar-day 90th-percentile threshold.",
+        "monthly": "Percentage of days with daily minimum temperature above its calendar-day 90th-percentile threshold."
+      },
+      "definition_class": "monthly_standard",
+      "units": "%",
+      "recombines_to_annual_by": "daymean",
+      "recombination": "daymean",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "TN90p",
+          "variable_name": "TN90p",
+          "file_id": "annual:TN90p",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "TN90p",
+          "variable_name": "TN90p",
+          "file_id": "monthly:TN90p",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "TN10p",
+      "short_name": "TN10p",
+      "title": "Cool nights",
+      "display_name": "Cool nights",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Percentage of days with daily minimum temperature below its calendar-day 10th-percentile threshold.",
+      "definitions": {
+        "annual": "Percentage of days with daily minimum temperature below its calendar-day 10th-percentile threshold.",
+        "monthly": "Percentage of days with daily minimum temperature below its calendar-day 10th-percentile threshold."
+      },
+      "definition_class": "monthly_standard",
+      "units": "%",
+      "recombines_to_annual_by": "daymean",
+      "recombination": "daymean",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "TN10p",
+          "variable_name": "TN10p",
+          "file_id": "annual:TN10p",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "TN10p",
+          "variable_name": "TN10p",
+          "file_id": "monthly:TN10p",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "DTR",
+      "short_name": "DTR",
+      "title": "Diurnal temperature range",
+      "display_name": "Diurnal temperature range",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Mean of daily maximum temperature minus daily minimum temperature over the reporting period.",
+      "definitions": {
+        "annual": "Mean of daily maximum temperature minus daily minimum temperature over the reporting period.",
+        "monthly": "Mean of daily maximum temperature minus daily minimum temperature over the reporting period."
+      },
+      "definition_class": "monthly_standard",
+      "units": "degC",
+      "recombines_to_annual_by": "daymean",
+      "recombination": "daymean",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "DTR",
+          "variable_name": "DTR",
+          "file_id": "annual:DTR",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "DTR",
+          "variable_name": "DTR",
+          "file_id": "monthly:DTR",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "RX1day",
+      "short_name": "RX1day",
+      "title": "Maximum 1-day precipitation",
+      "display_name": "Maximum 1-day precipitation",
+      "family": "single",
+      "theme": "precipitation",
+      "event": null,
+      "metric": null,
+      "definition": "Maximum daily precipitation total over the reporting period.",
+      "definitions": {
+        "annual": "Maximum daily precipitation total over the reporting period.",
+        "monthly": "Maximum daily precipitation total over the reporting period."
+      },
+      "definition_class": "monthly_standard",
+      "units": "mm",
+      "recombines_to_annual_by": "max",
+      "recombination": "max",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "RX1day",
+          "variable_name": "RX1day",
+          "file_id": "annual:RX1day",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "RX1day",
+          "variable_name": "RX1day",
+          "file_id": "monthly:RX1day",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "RX5day",
+      "short_name": "RX5day",
+      "title": "Maximum consecutive 5-day precipitation",
+      "display_name": "Maximum consecutive 5-day precipitation",
+      "family": "single",
+      "theme": "precipitation",
+      "event": null,
+      "metric": null,
+      "definition": "Maximum running five-day precipitation total, labelled by the last day of each window.",
+      "definitions": {
+        "annual": "Maximum running five-day precipitation total, labelled by the last day of each window.",
+        "monthly": "Maximum running five-day precipitation total, labelled by the last day of each window."
+      },
+      "definition_class": "monthly_standard",
+      "units": "mm",
+      "recombines_to_annual_by": "max",
+      "recombination": "max",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "RX5day",
+          "variable_name": "RX5day",
+          "file_id": "annual:RX5day",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "RX5day",
+          "variable_name": "RX5day",
+          "file_id": "monthly:RX5day",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "Five-day windows are labelled by their last day and do not cross a calendar-year boundary."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "FD",
+      "short_name": "FD",
+      "title": "Frost days",
+      "display_name": "Frost days",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Count of days with daily minimum temperature below 0 degC.",
+      "definitions": {
+        "annual": "Count of days with daily minimum temperature below 0 degC.",
+        "monthly": "Count of days with daily minimum temperature below 0 degC."
+      },
+      "definition_class": "monthly_extension",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "FD",
+          "variable_name": "FD",
+          "file_id": "annual:FD",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "FD",
+          "variable_name": "FD",
+          "file_id": "monthly:FD",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The monthly value is an ERA5-EX extension of an index normally defined annually."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "SU",
+      "short_name": "SU",
+      "title": "Summer days",
+      "display_name": "Summer days",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Count of days with daily maximum temperature above 25 degC.",
+      "definitions": {
+        "annual": "Count of days with daily maximum temperature above 25 degC.",
+        "monthly": "Count of days with daily maximum temperature above 25 degC."
+      },
+      "definition_class": "monthly_extension",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "SU",
+          "variable_name": "SU",
+          "file_id": "annual:SU",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "SU",
+          "variable_name": "SU",
+          "file_id": "monthly:SU",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The monthly value is an ERA5-EX extension of an index normally defined annually."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "ID",
+      "short_name": "ID",
+      "title": "Ice days",
+      "display_name": "Ice days",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Count of days with daily maximum temperature below 0 degC.",
+      "definitions": {
+        "annual": "Count of days with daily maximum temperature below 0 degC.",
+        "monthly": "Count of days with daily maximum temperature below 0 degC."
+      },
+      "definition_class": "monthly_extension",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "ID",
+          "variable_name": "ID",
+          "file_id": "annual:ID",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "ID",
+          "variable_name": "ID",
+          "file_id": "monthly:ID",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The monthly value is an ERA5-EX extension of an index normally defined annually."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "TR",
+      "short_name": "TR",
+      "title": "Tropical nights",
+      "display_name": "Tropical nights",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Count of days with daily minimum temperature above 20 degC.",
+      "definitions": {
+        "annual": "Count of days with daily minimum temperature above 20 degC.",
+        "monthly": "Count of days with daily minimum temperature above 20 degC."
+      },
+      "definition_class": "monthly_extension",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "TR",
+          "variable_name": "TR",
+          "file_id": "annual:TR",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "TR",
+          "variable_name": "TR",
+          "file_id": "monthly:TR",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The monthly value is an ERA5-EX extension of an index normally defined annually."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "R1mm",
+      "short_name": "R1mm",
+      "title": "Wet days",
+      "display_name": "Wet days",
+      "family": "single",
+      "theme": "precipitation",
+      "event": null,
+      "metric": null,
+      "definition": "Count of days with precipitation at least 1 mm.",
+      "definitions": {
+        "annual": "Count of days with precipitation at least 1 mm.",
+        "monthly": "Count of days with precipitation at least 1 mm."
+      },
+      "definition_class": "monthly_extension",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "R1mm",
+          "variable_name": "R1mm",
+          "file_id": "annual:R1mm",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "R1mm",
+          "variable_name": "R1mm",
+          "file_id": "monthly:R1mm",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The monthly value is an ERA5-EX extension of an index normally defined annually."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "R10mm",
+      "short_name": "R10mm",
+      "title": "Heavy precipitation days",
+      "display_name": "Heavy precipitation days",
+      "family": "single",
+      "theme": "precipitation",
+      "event": null,
+      "metric": null,
+      "definition": "Count of days with precipitation at least 10 mm.",
+      "definitions": {
+        "annual": "Count of days with precipitation at least 10 mm.",
+        "monthly": "Count of days with precipitation at least 10 mm."
+      },
+      "definition_class": "monthly_extension",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "R10mm",
+          "variable_name": "R10mm",
+          "file_id": "annual:R10mm",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "R10mm",
+          "variable_name": "R10mm",
+          "file_id": "monthly:R10mm",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The monthly value is an ERA5-EX extension of an index normally defined annually."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "R20mm",
+      "short_name": "R20mm",
+      "title": "Very heavy precipitation days",
+      "display_name": "Very heavy precipitation days",
+      "family": "single",
+      "theme": "precipitation",
+      "event": null,
+      "metric": null,
+      "definition": "Count of days with precipitation at least 20 mm.",
+      "definitions": {
+        "annual": "Count of days with precipitation at least 20 mm.",
+        "monthly": "Count of days with precipitation at least 20 mm."
+      },
+      "definition_class": "monthly_extension",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "R20mm",
+          "variable_name": "R20mm",
+          "file_id": "annual:R20mm",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "R20mm",
+          "variable_name": "R20mm",
+          "file_id": "monthly:R20mm",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The monthly value is an ERA5-EX extension of an index normally defined annually."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "PRCPTOT",
+      "short_name": "PRCPTOT",
+      "title": "Wet-day precipitation total",
+      "display_name": "Wet-day precipitation total",
+      "family": "single",
+      "theme": "precipitation",
+      "event": null,
+      "metric": null,
+      "definition": "Total precipitation on wet days with precipitation at least 1 mm.",
+      "definitions": {
+        "annual": "Total precipitation on wet days with precipitation at least 1 mm.",
+        "monthly": "Total precipitation on wet days with precipitation at least 1 mm."
+      },
+      "definition_class": "monthly_extension",
+      "units": "mm",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "PRCPTOT",
+          "variable_name": "PRCPTOT",
+          "file_id": "annual:PRCPTOT",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "PRCPTOT",
+          "variable_name": "PRCPTOT",
+          "file_id": "monthly:PRCPTOT",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The monthly value is an ERA5-EX extension of an index normally defined annually."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "SDII",
+      "short_name": "SDII",
+      "title": "Simple daily intensity index",
+      "display_name": "Simple daily intensity index",
+      "family": "single",
+      "theme": "precipitation",
+      "event": null,
+      "metric": null,
+      "definition": "Total precipitation on wet days divided by the number of wet days (precipitation at least 1 mm).",
+      "definitions": {
+        "annual": "Total precipitation on wet days divided by the number of wet days (precipitation at least 1 mm).",
+        "monthly": "Total precipitation on wet days divided by the number of wet days (precipitation at least 1 mm)."
+      },
+      "definition_class": "monthly_extension",
+      "units": "mm/day",
+      "recombines_to_annual_by": "ratio",
+      "recombination": "ratio",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "SDII",
+          "variable_name": "SDII",
+          "file_id": "annual:SDII",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "SDII",
+          "variable_name": "SDII",
+          "file_id": "monthly:SDII",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The monthly value is an ERA5-EX extension of an index normally defined annually.",
+        "A reporting period with no wet days has an undefined value (NaN), not zero."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "R95p",
+      "short_name": "R95p",
+      "title": "Very wet-day precipitation",
+      "display_name": "Very wet-day precipitation",
+      "family": "single",
+      "theme": "precipitation",
+      "event": null,
+      "metric": null,
+      "definition": "Total precipitation from wet days above the pooled 1961-1990 wet-day 95th-percentile threshold.",
+      "definitions": {
+        "annual": "Total precipitation from wet days above the pooled 1961-1990 wet-day 95th-percentile threshold.",
+        "monthly": "Total precipitation from wet days above the pooled 1961-1990 wet-day 95th-percentile threshold."
+      },
+      "definition_class": "monthly_extension",
+      "units": "mm",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "R95p",
+          "variable_name": "R95p",
+          "file_id": "annual:R95p",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "R95p",
+          "variable_name": "R95p",
+          "file_id": "monthly:R95p",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The monthly value is an ERA5-EX extension of an index normally defined annually.",
+        "The percentile is computed from pooled baseline wet days, and only reporting-period wet days strictly above that threshold contribute."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "R99p",
+      "short_name": "R99p",
+      "title": "Extremely wet-day precipitation",
+      "display_name": "Extremely wet-day precipitation",
+      "family": "single",
+      "theme": "precipitation",
+      "event": null,
+      "metric": null,
+      "definition": "Total precipitation from wet days above the pooled 1961-1990 wet-day 99th-percentile threshold.",
+      "definitions": {
+        "annual": "Total precipitation from wet days above the pooled 1961-1990 wet-day 99th-percentile threshold.",
+        "monthly": "Total precipitation from wet days above the pooled 1961-1990 wet-day 99th-percentile threshold."
+      },
+      "definition_class": "monthly_extension",
+      "units": "mm",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "R99p",
+          "variable_name": "R99p",
+          "file_id": "annual:R99p",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "R99p",
+          "variable_name": "R99p",
+          "file_id": "monthly:R99p",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The monthly value is an ERA5-EX extension of an index normally defined annually.",
+        "The percentile is computed from pooled baseline wet days, and only reporting-period wet days strictly above that threshold contribute."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "WSDI",
+      "short_name": "WSDI",
+      "title": "Warm spell duration index",
+      "display_name": "Warm spell duration index",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Number of days in runs of at least six consecutive days with daily maximum temperature above its calendar-day 90th-percentile threshold.",
+      "definitions": {
+        "annual": "Number of days in runs of at least six consecutive days with daily maximum temperature above its calendar-day 90th-percentile threshold.",
+        "monthly": "Number of days in runs of at least six consecutive days with daily maximum temperature above its calendar-day 90th-percentile threshold."
+      },
+      "definition_class": "spell_days_monthly_additive",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "WSDI",
+          "variable_name": "WSDI",
+          "file_id": "annual:WSDI",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "WSDI",
+          "variable_name": "WSDI",
+          "file_id": "monthly:WSDI",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "Qualifying spells are identified on each complete calendar-year series; spell days are then attributed to their months, so monthly values sum to the annual value."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "CSDI",
+      "short_name": "CSDI",
+      "title": "Cold spell duration index",
+      "display_name": "Cold spell duration index",
+      "family": "single",
+      "theme": "temperature",
+      "event": null,
+      "metric": null,
+      "definition": "Number of days in runs of at least six consecutive days with daily minimum temperature below its calendar-day 10th-percentile threshold.",
+      "definitions": {
+        "annual": "Number of days in runs of at least six consecutive days with daily minimum temperature below its calendar-day 10th-percentile threshold.",
+        "monthly": "Number of days in runs of at least six consecutive days with daily minimum temperature below its calendar-day 10th-percentile threshold."
+      },
+      "definition_class": "spell_days_monthly_additive",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "CSDI",
+          "variable_name": "CSDI",
+          "file_id": "annual:CSDI",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "CSDI",
+          "variable_name": "CSDI",
+          "file_id": "monthly:CSDI",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "Qualifying spells are identified on each complete calendar-year series; spell days are then attributed to their months, so monthly values sum to the annual value."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "CDD",
+      "short_name": "CDD",
+      "title": "Consecutive dry days",
+      "display_name": "Consecutive dry days",
+      "family": "single",
+      "theme": "precipitation",
+      "event": null,
+      "metric": null,
+      "definition": "Maximum length of a run of days with precipitation below 1 mm.",
+      "definitions": {
+        "annual": "Maximum length of a run of days with precipitation below 1 mm.",
+        "monthly": "Maximum length of a run of days with precipitation below 1 mm lying inside the month; runs are truncated at month boundaries."
+      },
+      "definition_class": "spell_length_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "CDD",
+          "variable_name": "CDD",
+          "file_id": "annual:CDD",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "CDD_within_month",
+          "variable_name": "CDD_within_month",
+          "file_id": "monthly:CDD",
+          "definition_scope": "within_month"
+        }
+      },
+      "caveats": [
+        "The monthly statistic truncates runs at month boundaries and cannot be recombined to the annual maximum; use the annual collection for annual CDD/CWD."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "CWD",
+      "short_name": "CWD",
+      "title": "Consecutive wet days",
+      "display_name": "Consecutive wet days",
+      "family": "single",
+      "theme": "precipitation",
+      "event": null,
+      "metric": null,
+      "definition": "Maximum length of a run of days with precipitation at least 1 mm.",
+      "definitions": {
+        "annual": "Maximum length of a run of days with precipitation at least 1 mm.",
+        "monthly": "Maximum length of a run of days with precipitation at least 1 mm lying inside the month; runs are truncated at month boundaries."
+      },
+      "definition_class": "spell_length_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "CWD",
+          "variable_name": "CWD",
+          "file_id": "annual:CWD",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "CWD_within_month",
+          "variable_name": "CWD_within_month",
+          "file_id": "monthly:CWD",
+          "definition_scope": "within_month"
+        }
+      },
+      "caveats": [
+        "The monthly statistic truncates runs at month boundaries and cannot be recombined to the annual maximum; use the annual collection for annual CDD/CWD."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "dry_hot.days",
+      "short_name": "dry_hot.days",
+      "title": "Dry and hot - event days",
+      "display_name": "Dry and hot - event days",
+      "family": "compound",
+      "theme": "compound",
+      "event": "dry_hot",
+      "metric": "days",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+      "definitions": {
+        "annual": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day. Number of days satisfying the compound-event condition in the reporting period."
+      },
+      "definition_class": "compound_event_days",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "dry_hot_events",
+          "variable_name": "dry_hot_events",
+          "file_id": "annual:dry_hot.days",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "dry_hot_days",
+          "variable_name": "dry_hot_days",
+          "file_id": "monthly:dry_hot.days",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "dry_hot.count",
+      "short_name": "dry_hot.count",
+      "title": "Dry and hot - event starts",
+      "display_name": "Dry and hot - event starts",
+      "family": "compound",
+      "theme": "compound",
+      "event": "dry_hot",
+      "metric": "count",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month."
+      },
+      "definition_class": "compound_event_count_monthly_extension",
+      "units": "1",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "dry_hot_count",
+          "variable_name": "dry_hot_count",
+          "file_id": "monthly:dry_hot.count",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Each full-year run has one start and is assigned to the month containing that start, including runs crossing a month boundary."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "dry_hot.dur_max",
+      "short_name": "dry_hot.dur_max",
+      "title": "Dry and hot - maximum event duration",
+      "display_name": "Dry and hot - maximum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "dry_hot",
+      "metric": "dur_max",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day. Longest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day. Longest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "dry_hot_dur_max",
+          "variable_name": "dry_hot_dur_max",
+          "file_id": "monthly:dry_hot.dur_max",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "dry_hot.dur_min",
+      "short_name": "dry_hot.dur_min",
+      "title": "Dry and hot - minimum event duration",
+      "display_name": "Dry and hot - minimum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "dry_hot",
+      "metric": "dur_min",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "dry_hot_dur_min",
+          "variable_name": "dry_hot_dur_min",
+          "file_id": "monthly:dry_hot.dur_min",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "dry_hot.dur_avg",
+      "short_name": "dry_hot.dur_avg",
+      "title": "Dry and hot - mean event duration",
+      "display_name": "Dry and hot - mean event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "dry_hot",
+      "metric": "dur_avg",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is below 1.5 mm on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "dry_hot_dur_avg",
+          "variable_name": "dry_hot_dur_avg",
+          "file_id": "monthly:dry_hot.dur_avg",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "wet_hot.days",
+      "short_name": "wet_hot.days",
+      "title": "Wet and hot - event days",
+      "display_name": "Wet and hot - event days",
+      "family": "compound",
+      "theme": "compound",
+      "event": "wet_hot",
+      "metric": "days",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+      "definitions": {
+        "annual": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day. Number of days satisfying the compound-event condition in the reporting period."
+      },
+      "definition_class": "compound_event_days",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "wet_hot_events",
+          "variable_name": "wet_hot_events",
+          "file_id": "annual:wet_hot.days",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "wet_hot_days",
+          "variable_name": "wet_hot_days",
+          "file_id": "monthly:wet_hot.days",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "wet_hot.count",
+      "short_name": "wet_hot.count",
+      "title": "Wet and hot - event starts",
+      "display_name": "Wet and hot - event starts",
+      "family": "compound",
+      "theme": "compound",
+      "event": "wet_hot",
+      "metric": "count",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month."
+      },
+      "definition_class": "compound_event_count_monthly_extension",
+      "units": "1",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "wet_hot_count",
+          "variable_name": "wet_hot_count",
+          "file_id": "monthly:wet_hot.count",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Each full-year run has one start and is assigned to the month containing that start, including runs crossing a month boundary."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "wet_hot.dur_max",
+      "short_name": "wet_hot.dur_max",
+      "title": "Wet and hot - maximum event duration",
+      "display_name": "Wet and hot - maximum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "wet_hot",
+      "metric": "dur_max",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day. Longest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day. Longest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "wet_hot_dur_max",
+          "variable_name": "wet_hot_dur_max",
+          "file_id": "monthly:wet_hot.dur_max",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "wet_hot.dur_min",
+      "short_name": "wet_hot.dur_min",
+      "title": "Wet and hot - minimum event duration",
+      "display_name": "Wet and hot - minimum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "wet_hot",
+      "metric": "dur_min",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "wet_hot_dur_min",
+          "variable_name": "wet_hot_dur_min",
+          "file_id": "monthly:wet_hot.dur_min",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "wet_hot.dur_avg",
+      "short_name": "wet_hot.dur_avg",
+      "title": "Wet and hot - mean event duration",
+      "display_name": "Wet and hot - mean event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "wet_hot",
+      "metric": "dur_avg",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is at least 1.5 mm on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "wet_hot_dur_avg",
+          "variable_name": "wet_hot_dur_avg",
+          "file_id": "monthly:wet_hot.dur_avg",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "dry_cold.days",
+      "short_name": "dry_cold.days",
+      "title": "Dry and cold - event days",
+      "display_name": "Dry and cold - event days",
+      "family": "compound",
+      "theme": "compound",
+      "event": "dry_cold",
+      "metric": "days",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+      "definitions": {
+        "annual": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day. Number of days satisfying the compound-event condition in the reporting period."
+      },
+      "definition_class": "compound_event_days",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "dry_cold_events",
+          "variable_name": "dry_cold_events",
+          "file_id": "annual:dry_cold.days",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "dry_cold_days",
+          "variable_name": "dry_cold_days",
+          "file_id": "monthly:dry_cold.days",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "dry_cold.count",
+      "short_name": "dry_cold.count",
+      "title": "Dry and cold - event starts",
+      "display_name": "Dry and cold - event starts",
+      "family": "compound",
+      "theme": "compound",
+      "event": "dry_cold",
+      "metric": "count",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month."
+      },
+      "definition_class": "compound_event_count_monthly_extension",
+      "units": "1",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "dry_cold_count",
+          "variable_name": "dry_cold_count",
+          "file_id": "monthly:dry_cold.count",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Each full-year run has one start and is assigned to the month containing that start, including runs crossing a month boundary."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "dry_cold.dur_max",
+      "short_name": "dry_cold.dur_max",
+      "title": "Dry and cold - maximum event duration",
+      "display_name": "Dry and cold - maximum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "dry_cold",
+      "metric": "dur_max",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day. Longest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day. Longest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "dry_cold_dur_max",
+          "variable_name": "dry_cold_dur_max",
+          "file_id": "monthly:dry_cold.dur_max",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "dry_cold.dur_min",
+      "short_name": "dry_cold.dur_min",
+      "title": "Dry and cold - minimum event duration",
+      "display_name": "Dry and cold - minimum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "dry_cold",
+      "metric": "dur_min",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "dry_cold_dur_min",
+          "variable_name": "dry_cold_dur_min",
+          "file_id": "monthly:dry_cold.dur_min",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "dry_cold.dur_avg",
+      "short_name": "dry_cold.dur_avg",
+      "title": "Dry and cold - mean event duration",
+      "display_name": "Dry and cold - mean event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "dry_cold",
+      "metric": "dur_avg",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is below 1.5 mm on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "dry_cold_dur_avg",
+          "variable_name": "dry_cold_dur_avg",
+          "file_id": "monthly:dry_cold.dur_avg",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "wet_cold.days",
+      "short_name": "wet_cold.days",
+      "title": "Wet and cold - event days",
+      "display_name": "Wet and cold - event days",
+      "family": "compound",
+      "theme": "compound",
+      "event": "wet_cold",
+      "metric": "days",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+      "definitions": {
+        "annual": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day. Number of days satisfying the compound-event condition in the reporting period."
+      },
+      "definition_class": "compound_event_days",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "wet_cold_events",
+          "variable_name": "wet_cold_events",
+          "file_id": "annual:wet_cold.days",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "wet_cold_days",
+          "variable_name": "wet_cold_days",
+          "file_id": "monthly:wet_cold.days",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "wet_cold.count",
+      "short_name": "wet_cold.count",
+      "title": "Wet and cold - event starts",
+      "display_name": "Wet and cold - event starts",
+      "family": "compound",
+      "theme": "compound",
+      "event": "wet_cold",
+      "metric": "count",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month."
+      },
+      "definition_class": "compound_event_count_monthly_extension",
+      "units": "1",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "wet_cold_count",
+          "variable_name": "wet_cold_count",
+          "file_id": "monthly:wet_cold.count",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Each full-year run has one start and is assigned to the month containing that start, including runs crossing a month boundary."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "wet_cold.dur_max",
+      "short_name": "wet_cold.dur_max",
+      "title": "Wet and cold - maximum event duration",
+      "display_name": "Wet and cold - maximum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "wet_cold",
+      "metric": "dur_max",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day. Longest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day. Longest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "wet_cold_dur_max",
+          "variable_name": "wet_cold_dur_max",
+          "file_id": "monthly:wet_cold.dur_max",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "wet_cold.dur_min",
+      "short_name": "wet_cold.dur_min",
+      "title": "Wet and cold - minimum event duration",
+      "display_name": "Wet and cold - minimum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "wet_cold",
+      "metric": "dur_min",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "wet_cold_dur_min",
+          "variable_name": "wet_cold_dur_min",
+          "file_id": "monthly:wet_cold.dur_min",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "wet_cold.dur_avg",
+      "short_name": "wet_cold.dur_avg",
+      "title": "Wet and cold - mean event duration",
+      "display_name": "Wet and cold - mean event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "wet_cold",
+      "metric": "dur_avg",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is at least 1.5 mm on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "wet_cold_dur_avg",
+          "variable_name": "wet_cold_dur_avg",
+          "file_id": "monthly:wet_cold.dur_avg",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "warm_day_night.days",
+      "short_name": "warm_day_night.days",
+      "title": "Warm day and warm night - event days",
+      "display_name": "Warm day and warm night - event days",
+      "family": "compound",
+      "theme": "compound",
+      "event": "warm_day_night",
+      "metric": "days",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+      "definitions": {
+        "annual": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day. Number of days satisfying the compound-event condition in the reporting period."
+      },
+      "definition_class": "compound_event_days",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "warm_day_night_events",
+          "variable_name": "warm_day_night_events",
+          "file_id": "annual:warm_day_night.days",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "warm_day_night_days",
+          "variable_name": "warm_day_night_days",
+          "file_id": "monthly:warm_day_night.days",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "warm_day_night.count",
+      "short_name": "warm_day_night.count",
+      "title": "Warm day and warm night - event starts",
+      "display_name": "Warm day and warm night - event starts",
+      "family": "compound",
+      "theme": "compound",
+      "event": "warm_day_night",
+      "metric": "count",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month."
+      },
+      "definition_class": "compound_event_count_monthly_extension",
+      "units": "1",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "warm_day_night_count",
+          "variable_name": "warm_day_night_count",
+          "file_id": "monthly:warm_day_night.count",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Each full-year run has one start and is assigned to the month containing that start, including runs crossing a month boundary."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "warm_day_night.dur_max",
+      "short_name": "warm_day_night.dur_max",
+      "title": "Warm day and warm night - maximum event duration",
+      "display_name": "Warm day and warm night - maximum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "warm_day_night",
+      "metric": "dur_max",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day. Longest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day. Longest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "warm_day_night_dur_max",
+          "variable_name": "warm_day_night_dur_max",
+          "file_id": "monthly:warm_day_night.dur_max",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "warm_day_night.dur_min",
+      "short_name": "warm_day_night.dur_min",
+      "title": "Warm day and warm night - minimum event duration",
+      "display_name": "Warm day and warm night - minimum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "warm_day_night",
+      "metric": "dur_min",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "warm_day_night_dur_min",
+          "variable_name": "warm_day_night_dur_min",
+          "file_id": "monthly:warm_day_night.dur_min",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "warm_day_night.dur_avg",
+      "short_name": "warm_day_night.dur_avg",
+      "title": "Warm day and warm night - mean event duration",
+      "display_name": "Warm day and warm night - mean event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "warm_day_night",
+      "metric": "dur_avg",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and daily minimum temperature is above its calendar-day 90th percentile on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "warm_day_night_dur_avg",
+          "variable_name": "warm_day_night_dur_avg",
+          "file_id": "monthly:warm_day_night.dur_avg",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "cold_day_night.days",
+      "short_name": "cold_day_night.days",
+      "title": "Cold day and cold night - event days",
+      "display_name": "Cold day and cold night - event days",
+      "family": "compound",
+      "theme": "compound",
+      "event": "cold_day_night",
+      "metric": "days",
+      "condition": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day.",
+      "definition": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+      "definitions": {
+        "annual": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+        "monthly": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day. Number of days satisfying the compound-event condition in the reporting period."
+      },
+      "definition_class": "compound_event_days",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "cold_day_night_events",
+          "variable_name": "cold_day_night_events",
+          "file_id": "annual:cold_day_night.days",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "cold_day_night_days",
+          "variable_name": "cold_day_night_days",
+          "file_id": "monthly:cold_day_night.days",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "cold_day_night.count",
+      "short_name": "cold_day_night.count",
+      "title": "Cold day and cold night - event starts",
+      "display_name": "Cold day and cold night - event starts",
+      "family": "compound",
+      "theme": "compound",
+      "event": "cold_day_night",
+      "metric": "count",
+      "condition": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day.",
+      "definition": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month."
+      },
+      "definition_class": "compound_event_count_monthly_extension",
+      "units": "1",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "cold_day_night_count",
+          "variable_name": "cold_day_night_count",
+          "file_id": "monthly:cold_day_night.count",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Each full-year run has one start and is assigned to the month containing that start, including runs crossing a month boundary."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "cold_day_night.dur_max",
+      "short_name": "cold_day_night.dur_max",
+      "title": "Cold day and cold night - maximum event duration",
+      "display_name": "Cold day and cold night - maximum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "cold_day_night",
+      "metric": "dur_max",
+      "condition": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day.",
+      "definition": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day. Longest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day. Longest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "cold_day_night_dur_max",
+          "variable_name": "cold_day_night_dur_max",
+          "file_id": "monthly:cold_day_night.dur_max",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "cold_day_night.dur_min",
+      "short_name": "cold_day_night.dur_min",
+      "title": "Cold day and cold night - minimum event duration",
+      "display_name": "Cold day and cold night - minimum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "cold_day_night",
+      "metric": "dur_min",
+      "condition": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day.",
+      "definition": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "cold_day_night_dur_min",
+          "variable_name": "cold_day_night_dur_min",
+          "file_id": "monthly:cold_day_night.dur_min",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "cold_day_night.dur_avg",
+      "short_name": "cold_day_night.dur_avg",
+      "title": "Cold day and cold night - mean event duration",
+      "display_name": "Cold day and cold night - mean event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "cold_day_night",
+      "metric": "dur_avg",
+      "condition": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day.",
+      "definition": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is below its calendar-day 10th percentile and daily minimum temperature is below its calendar-day 10th percentile on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "cold_day_night_dur_avg",
+          "variable_name": "cold_day_night_dur_avg",
+          "file_id": "monthly:cold_day_night.dur_avg",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "warm_heavy_rain.days",
+      "short_name": "warm_heavy_rain.days",
+      "title": "Warm with heavy rain - event days",
+      "display_name": "Warm with heavy rain - event days",
+      "family": "compound",
+      "theme": "compound",
+      "event": "warm_heavy_rain",
+      "metric": "days",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+      "definitions": {
+        "annual": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Number of days satisfying the compound-event condition in the reporting period."
+      },
+      "definition_class": "compound_event_days",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "warm_heavy_rain_events",
+          "variable_name": "warm_heavy_rain_events",
+          "file_id": "annual:warm_heavy_rain.days",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "warm_heavy_rain_days",
+          "variable_name": "warm_heavy_rain_days",
+          "file_id": "monthly:warm_heavy_rain.days",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "warm_heavy_rain.count",
+      "short_name": "warm_heavy_rain.count",
+      "title": "Warm with heavy rain - event starts",
+      "display_name": "Warm with heavy rain - event starts",
+      "family": "compound",
+      "theme": "compound",
+      "event": "warm_heavy_rain",
+      "metric": "count",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month."
+      },
+      "definition_class": "compound_event_count_monthly_extension",
+      "units": "1",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "warm_heavy_rain_count",
+          "variable_name": "warm_heavy_rain_count",
+          "file_id": "monthly:warm_heavy_rain.count",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Each full-year run has one start and is assigned to the month containing that start, including runs crossing a month boundary."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "warm_heavy_rain.dur_max",
+      "short_name": "warm_heavy_rain.dur_max",
+      "title": "Warm with heavy rain - maximum event duration",
+      "display_name": "Warm with heavy rain - maximum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "warm_heavy_rain",
+      "metric": "dur_max",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Longest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Longest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "warm_heavy_rain_dur_max",
+          "variable_name": "warm_heavy_rain_dur_max",
+          "file_id": "monthly:warm_heavy_rain.dur_max",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "warm_heavy_rain.dur_min",
+      "short_name": "warm_heavy_rain.dur_min",
+      "title": "Warm with heavy rain - minimum event duration",
+      "display_name": "Warm with heavy rain - minimum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "warm_heavy_rain",
+      "metric": "dur_min",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "warm_heavy_rain_dur_min",
+          "variable_name": "warm_heavy_rain_dur_min",
+          "file_id": "monthly:warm_heavy_rain.dur_min",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "warm_heavy_rain.dur_avg",
+      "short_name": "warm_heavy_rain.dur_avg",
+      "title": "Warm with heavy rain - mean event duration",
+      "display_name": "Warm with heavy rain - mean event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "warm_heavy_rain",
+      "metric": "dur_avg",
+      "condition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day.",
+      "definition": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily maximum temperature is above its calendar-day 90th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "warm_heavy_rain_dur_avg",
+          "variable_name": "warm_heavy_rain_dur_avg",
+          "file_id": "monthly:warm_heavy_rain.dur_avg",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "cold_heavy_rain.days",
+      "short_name": "cold_heavy_rain.days",
+      "title": "Cold with heavy rain - event days",
+      "display_name": "Cold with heavy rain - event days",
+      "family": "compound",
+      "theme": "compound",
+      "event": "cold_heavy_rain",
+      "metric": "days",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+      "definitions": {
+        "annual": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Number of days satisfying the compound-event condition in the reporting period.",
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Number of days satisfying the compound-event condition in the reporting period."
+      },
+      "definition_class": "compound_event_days",
+      "units": "days",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": true,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": "cold_heavy_rain_events",
+          "variable_name": "cold_heavy_rain_events",
+          "file_id": "annual:cold_heavy_rain.days",
+          "definition_scope": "calendar_year"
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "cold_heavy_rain_days",
+          "variable_name": "cold_heavy_rain_days",
+          "file_id": "monthly:cold_heavy_rain.days",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "cold_heavy_rain.count",
+      "short_name": "cold_heavy_rain.count",
+      "title": "Cold with heavy rain - event starts",
+      "display_name": "Cold with heavy rain - event starts",
+      "family": "compound",
+      "theme": "compound",
+      "event": "cold_heavy_rain",
+      "metric": "count",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Number of distinct events beginning in the month; run starts are identified on the full calendar-year series and attributed to their start month."
+      },
+      "definition_class": "compound_event_count_monthly_extension",
+      "units": "1",
+      "recombines_to_annual_by": "sum",
+      "recombination": "sum",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "cold_heavy_rain_count",
+          "variable_name": "cold_heavy_rain_count",
+          "file_id": "monthly:cold_heavy_rain.count",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Each full-year run has one start and is assigned to the month containing that start, including runs crossing a month boundary."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "cold_heavy_rain.dur_max",
+      "short_name": "cold_heavy_rain.dur_max",
+      "title": "Cold with heavy rain - maximum event duration",
+      "display_name": "Cold with heavy rain - maximum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "cold_heavy_rain",
+      "metric": "dur_max",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Longest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Longest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "cold_heavy_rain_dur_max",
+          "variable_name": "cold_heavy_rain_dur_max",
+          "file_id": "monthly:cold_heavy_rain.dur_max",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "cold_heavy_rain.dur_min",
+      "short_name": "cold_heavy_rain.dur_min",
+      "title": "Cold with heavy rain - minimum event duration",
+      "display_name": "Cold with heavy rain - minimum event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "cold_heavy_rain",
+      "metric": "dur_min",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Shortest event run lying inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "cold_heavy_rain_dur_min",
+          "variable_name": "cold_heavy_rain_dur_min",
+          "file_id": "monthly:cold_heavy_rain.dur_min",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    },
+    {
+      "id": "cold_heavy_rain.dur_avg",
+      "short_name": "cold_heavy_rain.dur_avg",
+      "title": "Cold with heavy rain - mean event duration",
+      "display_name": "Cold with heavy rain - mean event duration",
+      "family": "compound",
+      "theme": "compound",
+      "event": "cold_heavy_rain",
+      "metric": "dur_avg",
+      "condition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day.",
+      "definition": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries.",
+      "definitions": {
+        "annual": null,
+        "monthly": "Daily minimum temperature is below its calendar-day 10th percentile and precipitation is above the pooled wet-day 90th percentile on the same day. Mean length of event runs inside the month, with runs truncated at month boundaries."
+      },
+      "definition_class": "compound_duration_within_month",
+      "units": "days",
+      "recombines_to_annual_by": "none",
+      "recombination": "none",
+      "time_range": {
+        "start": "1950-01-01",
+        "end": "2025-12-31",
+        "start_year": 1950,
+        "end_year": 2025,
+        "annual_steps": 76,
+        "monthly_steps": 912
+      },
+      "baseline_period": "1961-1990",
+      "availability": {
+        "annual": {
+          "available": false,
+          "collection_id": "era5-ex-annual-v1",
+          "variable": null,
+          "variable_name": null,
+          "file_id": null,
+          "reason": "The released annual collection contains compound occurrence days only."
+        },
+        "monthly": {
+          "available": true,
+          "collection_id": "era5-ex-monthly-v1",
+          "variable": "cold_heavy_rain_dur_avg",
+          "variable_name": "cold_heavy_rain_dur_avg",
+          "file_id": "monthly:cold_heavy_rain.dur_avg",
+          "definition_scope": "calendar_month"
+        }
+      },
+      "caveats": [
+        "The annual collection publishes compound occurrence days only; event counts and duration statistics are monthly-only.",
+        "Dry and wet compound events use a 1.5 mm precipitation split, distinct from the 1 mm single-index wet-day threshold.",
+        "Runs are truncated at month boundaries; monthly duration extrema or means do not reconstruct an annual duration statistic."
+      ],
+      "version": "1.0",
+      "license": {
+        "name": "CC BY 4.0",
+        "spdx_id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.6084/m9.figshare.31812172",
+      "version_doi": "10.6084/m9.figshare.31812172.v3",
+      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3"
+    }
+  ],
+  "summary": {
+    "logical_layers": 66,
+    "single_layers": 26,
+    "compound_layers": 40,
+    "annual_layers": 34,
+    "monthly_layers": 66,
+    "annual_compound_layers": 8
+  }
+}

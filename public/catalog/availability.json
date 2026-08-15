@@ -1,0 +1,552 @@
+{
+  "dataset_id": "era5-ex",
+  "dataset_version": "1.0",
+  "catalog_version": "1.0.0",
+  "license": {
+    "name": "CC BY 4.0",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "doi": "10.6084/m9.figshare.31812172",
+  "doi_url": "https://doi.org/10.6084/m9.figshare.31812172",
+  "version_doi": "10.6084/m9.figshare.31812172.v3",
+  "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3",
+  "rows": [
+    {
+      "index_id": "TXx",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "TXn",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "TNx",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "TNn",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "TX90p",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "TX10p",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "TN90p",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "TN10p",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "DTR",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "RX1day",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "RX5day",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "FD",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "SU",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "ID",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "TR",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "R1mm",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "R10mm",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "R20mm",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "PRCPTOT",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "SDII",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "R95p",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "R99p",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "WSDI",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "CSDI",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "CDD",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "CWD",
+      "family": "single",
+      "event": null,
+      "metric": null,
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "dry_hot.days",
+      "family": "compound",
+      "event": "dry_hot",
+      "metric": "days",
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "dry_hot.count",
+      "family": "compound",
+      "event": "dry_hot",
+      "metric": "count",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "dry_hot.dur_max",
+      "family": "compound",
+      "event": "dry_hot",
+      "metric": "dur_max",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "dry_hot.dur_min",
+      "family": "compound",
+      "event": "dry_hot",
+      "metric": "dur_min",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "dry_hot.dur_avg",
+      "family": "compound",
+      "event": "dry_hot",
+      "metric": "dur_avg",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "wet_hot.days",
+      "family": "compound",
+      "event": "wet_hot",
+      "metric": "days",
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "wet_hot.count",
+      "family": "compound",
+      "event": "wet_hot",
+      "metric": "count",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "wet_hot.dur_max",
+      "family": "compound",
+      "event": "wet_hot",
+      "metric": "dur_max",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "wet_hot.dur_min",
+      "family": "compound",
+      "event": "wet_hot",
+      "metric": "dur_min",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "wet_hot.dur_avg",
+      "family": "compound",
+      "event": "wet_hot",
+      "metric": "dur_avg",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "dry_cold.days",
+      "family": "compound",
+      "event": "dry_cold",
+      "metric": "days",
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "dry_cold.count",
+      "family": "compound",
+      "event": "dry_cold",
+      "metric": "count",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "dry_cold.dur_max",
+      "family": "compound",
+      "event": "dry_cold",
+      "metric": "dur_max",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "dry_cold.dur_min",
+      "family": "compound",
+      "event": "dry_cold",
+      "metric": "dur_min",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "dry_cold.dur_avg",
+      "family": "compound",
+      "event": "dry_cold",
+      "metric": "dur_avg",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "wet_cold.days",
+      "family": "compound",
+      "event": "wet_cold",
+      "metric": "days",
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "wet_cold.count",
+      "family": "compound",
+      "event": "wet_cold",
+      "metric": "count",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "wet_cold.dur_max",
+      "family": "compound",
+      "event": "wet_cold",
+      "metric": "dur_max",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "wet_cold.dur_min",
+      "family": "compound",
+      "event": "wet_cold",
+      "metric": "dur_min",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "wet_cold.dur_avg",
+      "family": "compound",
+      "event": "wet_cold",
+      "metric": "dur_avg",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "warm_day_night.days",
+      "family": "compound",
+      "event": "warm_day_night",
+      "metric": "days",
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "warm_day_night.count",
+      "family": "compound",
+      "event": "warm_day_night",
+      "metric": "count",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "warm_day_night.dur_max",
+      "family": "compound",
+      "event": "warm_day_night",
+      "metric": "dur_max",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "warm_day_night.dur_min",
+      "family": "compound",
+      "event": "warm_day_night",
+      "metric": "dur_min",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "warm_day_night.dur_avg",
+      "family": "compound",
+      "event": "warm_day_night",
+      "metric": "dur_avg",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "cold_day_night.days",
+      "family": "compound",
+      "event": "cold_day_night",
+      "metric": "days",
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "cold_day_night.count",
+      "family": "compound",
+      "event": "cold_day_night",
+      "metric": "count",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "cold_day_night.dur_max",
+      "family": "compound",
+      "event": "cold_day_night",
+      "metric": "dur_max",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "cold_day_night.dur_min",
+      "family": "compound",
+      "event": "cold_day_night",
+      "metric": "dur_min",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "cold_day_night.dur_avg",
+      "family": "compound",
+      "event": "cold_day_night",
+      "metric": "dur_avg",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "warm_heavy_rain.days",
+      "family": "compound",
+      "event": "warm_heavy_rain",
+      "metric": "days",
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "warm_heavy_rain.count",
+      "family": "compound",
+      "event": "warm_heavy_rain",
+      "metric": "count",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "warm_heavy_rain.dur_max",
+      "family": "compound",
+      "event": "warm_heavy_rain",
+      "metric": "dur_max",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "warm_heavy_rain.dur_min",
+      "family": "compound",
+      "event": "warm_heavy_rain",
+      "metric": "dur_min",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "warm_heavy_rain.dur_avg",
+      "family": "compound",
+      "event": "warm_heavy_rain",
+      "metric": "dur_avg",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "cold_heavy_rain.days",
+      "family": "compound",
+      "event": "cold_heavy_rain",
+      "metric": "days",
+      "annual": true,
+      "monthly": true
+    },
+    {
+      "index_id": "cold_heavy_rain.count",
+      "family": "compound",
+      "event": "cold_heavy_rain",
+      "metric": "count",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "cold_heavy_rain.dur_max",
+      "family": "compound",
+      "event": "cold_heavy_rain",
+      "metric": "dur_max",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "cold_heavy_rain.dur_min",
+      "family": "compound",
+      "event": "cold_heavy_rain",
+      "metric": "dur_min",
+      "annual": false,
+      "monthly": true
+    },
+    {
+      "index_id": "cold_heavy_rain.dur_avg",
+      "family": "compound",
+      "event": "cold_heavy_rain",
+      "metric": "dur_avg",
+      "annual": false,
+      "monthly": true
+    }
+  ],
+  "summary": {
+    "logical_layers": 66,
+    "single_layers": 26,
+    "compound_layers": 40,
+    "annual_layers": 34,
+    "monthly_layers": 66,
+    "annual_compound_layers": 8
+  }
+}
