@@ -38,6 +38,7 @@ class IndexRecord(_RecordMapping):
     frequencies: tuple[str, ...] = ()
     metrics: tuple[str, ...] = ()
     unit: str = ""
+    recombines_to_annual_by: str = ""
     raw: Mapping[str, Any] = field(default_factory=dict, repr=False, compare=False)
 
     @property
@@ -45,6 +46,28 @@ class IndexRecord(_RecordMapping):
         """Alias for ``id``, convenient in notebooks."""
 
         return self.id
+
+    # The catalogue JSON and the NetCDF attributes both spell these differently
+    # from the dataclass. Someone who has read the catalogue will reasonably
+    # write `row.title`, so accept that spelling rather than raise
+    # AttributeError at them.
+    @property
+    def title(self) -> str:
+        """The catalogue's spelling of :attr:`label`."""
+
+        return self.label
+
+    @property
+    def units(self) -> str:
+        """The catalogue's spelling of :attr:`unit`."""
+
+        return self.unit
+
+    @property
+    def definition(self) -> str:
+        """The catalogue's spelling of :attr:`description`."""
+
+        return self.description
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -56,6 +79,7 @@ class IndexRecord(_RecordMapping):
             "frequencies": list(self.frequencies),
             "metrics": list(self.metrics),
             "unit": self.unit,
+            "recombines_to_annual_by": self.recombines_to_annual_by,
         }
 
 
@@ -85,6 +109,16 @@ class FileAsset(_RecordMapping):
     @property
     def size(self) -> int | None:
         return self.bytes
+
+    @property
+    def href(self) -> str | None:
+        """The catalogue's spelling of :attr:`url`.
+
+        ``None`` here means the same as a null href in the manifest: the file is
+        listed but no endpoint serves it yet.
+        """
+
+        return self.url
 
     @property
     def remote_available(self) -> bool:

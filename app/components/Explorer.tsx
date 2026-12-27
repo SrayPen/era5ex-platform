@@ -1,10 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { withBasePath } from "../lib/base-path";
+import { TimeSeries } from "./TimeSeries";
+import { WorkspaceAnalytics } from "./WorkspaceAnalytics";
 
 type Frequency = "monthly" | "annual";
 type Family = "all" | "single" | "compound";
-type CodeTab = "python" | "r" | "curl";
 
 type Availability = {
   available: boolean;
@@ -21,7 +23,7 @@ type IndexLayer = {
   short_name?: string;
   title: string;
   display_name?: string;
-  family: "single" | "compound";
+  family: string;
   theme: string;
   event?: string | null;
   metric?: string | null;
@@ -76,6 +78,7 @@ type ExplorerProps = {
   collections: Collection[];
   files: FileAsset[];
   tiles: Tile[];
+  initialTileIds?: string[];
 };
 
 const METRIC_LABELS: Record<string, string> = {
@@ -96,31 +99,6 @@ const CLASS_LABELS: Record<string, string> = {
   compound_duration_within_month: "Within-month event duration",
 };
 
-function formatBytes(bytes: number) {
-  if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
-  const units = ["B", "KiB", "MiB", "GiB", "TiB"];
-  const rank = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), 4);
-  return `${(bytes / 1024 ** rank).toFixed(rank > 2 ? 2 : 1)} ${units[rank]}`;
-}
-
-function selectedPeriodFraction(
-  frequency: Frequency,
-  start: string,
-  end: string,
-) {
-  if (frequency === "annual") {
-    const first = Number(start);
-    const last = Number(end);
-    if (!first || !last || last < first) return 0;
-    return Math.min((last - first + 1) / 76, 1);
-  }
-
-  const [startYear, startMonth] = start.split("-").map(Number);
-  const [endYear, endMonth] = end.split("-").map(Number);
-  const months = (endYear - startYear) * 12 + endMonth - startMonth + 1;
-  return Math.max(0, Math.min(months / 912, 1));
-}
-
 function unionBbox(selected: string[], tiles: Tile[]) {
   const chosen = tiles.filter((tile) => selected.includes(tile.id));
   if (!chosen.length) return null;
@@ -132,27 +110,29 @@ function unionBbox(selected: string[], tiles: Tile[]) {
   ];
 }
 
-function codeSafe(value: string) {
-  return value.replaceAll("'", "\\'");
-}
-
-export function Explorer({ indices, collections, files, tiles }: ExplorerProps) {
+export function Explorer({ indices, collections, files, tiles, initialTileIds }: ExplorerProps) {
   const [frequency, setFrequency] = useState<Frequency>("monthly");
   const [family, setFamily] = useState<Family>("all");
   const [theme, setTheme] = useState("all");
   const [metric, setMetric] = useState("all");
   const [query, setQuery] = useState("");
   const [selectedLayerId, setSelectedLayerId] = useState("TXx");
-  const [selectedTiles, setSelectedTiles] = useState<string[]>([
-    "h14v02",
-    "h14v03",
-  ]);
+  const [selectedTiles, setSelectedTiles] = useState<string[]>(initialTileIds ?? tiles.map(tile => tile.id));
+
+  useEffect(() => {
+    if (initialTileIds?.length || typeof window === "undefined") return;
+    const raw = new URLSearchParams(window.location.search).get("tile");
+    if (!raw) return;
+    const requested = raw.split(",");
+    const valid = tiles.filter((t) => requested.includes(t.id)).map((t) => t.id);
+    if (valid.length) {
+      queueMicrotask(() => setSelectedTiles(valid));
+    }
+  }, [initialTileIds, tiles]);
   const [monthlyStart, setMonthlyStart] = useState("1950-01");
   const [monthlyEnd, setMonthlyEnd] = useState("2025-12");
   const [annualStart, setAnnualStart] = useState("1950");
   const [annualEnd, setAnnualEnd] = useState("2025");
-  const [codeTab, setCodeTab] = useState<CodeTab>("python");
-  const [copied, setCopied] = useState(false);
 
   const filteredLayers = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -173,15 +153,9 @@ export function Explorer({ indices, collections, files, tiles }: ExplorerProps) 
     });
   }, [family, frequency, indices, metric, query, theme]);
 
-  const availableLayers = useMemo(
-    () => indices.filter((layer) => layer.availability[frequency]?.available),
-    [frequency, indices],
-  );
-
   const activeLayer =
     filteredLayers.find((layer) => layer.id === selectedLayerId) ??
-    filteredLayers[0] ??
-    availableLayers[0];
+    filteredLayers[0];
 
   const activeFile = files.find(
     (file) =>
@@ -194,60 +168,8 @@ export function Explorer({ indices, collections, files, tiles }: ExplorerProps) 
   const start = frequency === "monthly" ? monthlyStart : annualStart;
   const end = frequency === "monthly" ? monthlyEnd : annualEnd;
   const bbox = unionBbox(selectedTiles, tiles);
-  const timeFraction = selectedPeriodFraction(frequency, start, end);
-  const estimatedSubsetBytes = activeFile
-    ? activeFile.bytes * (selectedTiles.length / tiles.length) * timeFraction
-    : 0;
-
-  const bboxText = bbox ? bbox.join(", ") : "west, south, east, north";
-  const rExtentText = bbox
-    ? [bbox[0], bbox[2], bbox[1], bbox[3]].join(", ")
-    : "xmin, xmax, ymin, ymax";
-  const indexId = activeLayer?.id ?? "TXx";
-  const storageKey = activeFile?.storage_key ?? `global/${frequency}/${indexId}.nc`;
   const definition =
     activeLayer?.definitions?.[frequency] ?? activeLayer?.definition ?? "";
-
-  const snippets: Record<CodeTab, string> = {
-    python: `from era5ex import Client
-
-client = Client(
-    catalog_url="./public/catalog",
-    local_root="/path/to/ERA5-EX",
-)
-plan = client.plan_download(
-    indices=["${indexId}"],
-    frequency="${frequency}",
-    bbox=[${bboxText}],
-    start="${start}",
-    end="${end}",
-)
-print(plan.file_count, plan.total_bytes, plan.remote_file_count)
-
-# Works now against the validated local release.
-data = client.open(plan)`,
-    r: `library(jsonlite)
-library(terra)
-
-catalog <- fromJSON(
-  "https://YOUR-ERA5EX-HOST/catalog/files.json"
-)$files
-
-asset <- subset(
-  catalog,
-  index_id == "${indexId}" & frequency == "${frequency}"
-)
-x <- rast(file.path("/path/to/ERA5-EX", asset$storage_key))
-roi <- crop(x, ext(${rExtentText}))`,
-    curl: `# The catalogue endpoint is live with the portal.
-ERA5EX_HOST="https://YOUR-ERA5EX-HOST"
-curl -L "$ERA5EX_HOST/catalog/files.json" \\
-  -o era5ex-files.json
-
-# Selected source object
-# ${codeSafe(storageKey)}
-# Public href is populated only after the data mirror is connected.`,
-  };
 
   const toggleTile = (tileId: string) => {
     setSelectedTiles((current) =>
@@ -257,26 +179,19 @@ curl -L "$ERA5EX_HOST/catalog/files.json" \\
     );
   };
 
-  const copySnippet = async () => {
-    await navigator.clipboard.writeText(snippets[codeTab]);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
-  };
-
   return (
     <section className="explorer-section" id="explorer" aria-labelledby="explorer-title">
       <div className="shell">
         <div className="section-kicker">
           <span>01</span>
-          <span>Build a selection</span>
+          <span>Data workspace</span>
         </div>
         <div className="explorer-heading">
           <div>
-            <h2 id="explorer-title">From definition to executable plan.</h2>
+            <h2 id="explorer-title">Your region. Your extremes.</h2>
             <p>
-              Filter a layer, mark 20° planning cells, then copy a reproducible
-              recipe. The estimate reflects the requested subset; the source
-              object size remains visible.
+              Choose an index, a region and a time range. Browse monthly and
+              annual values in one read-only workspace.
             </p>
           </div>
           <div className="collection-switch" aria-label="Temporal frequency">
@@ -341,6 +256,8 @@ curl -L "$ERA5EX_HOST/catalog/files.json" \\
               ))}
             </fieldset>
 
+            <details className="advanced-filters">
+              <summary>More filters</summary>
             <label className="control">
               <span>Theme</span>
               <select value={theme} onChange={(event) => setTheme(event.target.value)}>
@@ -360,6 +277,8 @@ curl -L "$ERA5EX_HOST/catalog/files.json" \\
                 ))}
               </select>
             </label>
+
+            </details>
 
             <label className="control layer-select">
               <span>Layer · {filteredLayers.length} match{filteredLayers.length === 1 ? "" : "es"}</span>
@@ -424,7 +343,12 @@ curl -L "$ERA5EX_HOST/catalog/files.json" \\
               <div className="latitude-labels" aria-hidden="true">
                 <span>90°N</span><span>0°</span><span>90°S</span>
               </div>
-              <div className="world-grid" role="group" aria-label="Select 20 degree planning cells">
+              <div
+                className="world-grid"
+                role="group"
+                aria-label="Select 20 degree planning cells"
+                style={{ "--land-mask-url": `url('${withBasePath("/globe/land-mask.png")}')` } as CSSProperties}
+              >
                 {tiles.map((tile) => {
                   const isSelected = selectedTiles.includes(tile.id);
                   return (
@@ -466,6 +390,8 @@ curl -L "$ERA5EX_HOST/catalog/files.json" \\
                   <p>{definition}</p>
                 </div>
 
+                <a className="workspace-index-link" href={`/indices/${encodeURIComponent(activeLayer.id)}`}>Full index definition ↗</a>
+                <details className="layer-details"><summary>Metadata &amp; caveats</summary>
                 <dl className="metadata-list">
                   <div><dt>Units</dt><dd>{activeLayer.units}</dd></div>
                   <div><dt>Definition class</dt><dd>{CLASS_LABELS[activeLayer.definition_class] ?? activeLayer.definition_class}</dd></div>
@@ -480,13 +406,14 @@ curl -L "$ERA5EX_HOST/catalog/files.json" \\
                   </div>
                 )}
 
+                </details>
+
                 <div className="estimate-grid">
-                  <div><span>Subset estimate</span><strong>{formatBytes(estimatedSubsetBytes)}</strong></div>
-                  <div><span>Source object</span><strong>{formatBytes(activeFile?.bytes ?? 0)}</strong></div>
+                  <div><span>Selected cells</span><strong>{selectedTiles.length}</strong></div>
+                  <div><span>Time scale</span><strong>{frequency}</strong></div>
                 </div>
                 <p className="estimate-note">
-                  Estimate scales the source NetCDF by selected time and grid cells.
-                  It is not a transfer quote.
+                  Browse the data here. File downloads and exports are disabled.
                 </p>
               </>
             ) : (
@@ -494,33 +421,8 @@ curl -L "$ERA5EX_HOST/catalog/files.json" \\
             )}
           </aside>
 
-          <div className="code-panel">
-            <div className="code-tabs" role="tablist" aria-label="Access recipes">
-              {(["python", "r", "curl"] as CodeTab[]).map((tab) => (
-                <button
-                  role="tab"
-                  aria-selected={codeTab === tab}
-                  className={codeTab === tab ? "is-active" : ""}
-                  key={tab}
-                  type="button"
-                  onClick={() => setCodeTab(tab)}
-                >
-                  {tab === "r" ? "R" : tab === "curl" ? "cURL" : "Python"}
-                </button>
-              ))}
-            </div>
-            <pre><code>{snippets[codeTab]}</code></pre>
-            <div className="code-foot">
-              <span>
-                {activeFile?.published
-                  ? "Public source URL available"
-                  : "Local access ready · public asset URL pending"}
-              </span>
-              <button type="button" onClick={copySnippet} disabled={!activeLayer || !bbox}>
-                {copied ? "Copied" : "Copy recipe"}
-              </button>
-            </div>
-          </div>
+          <TimeSeries index={activeLayer?.id} frequency={frequency} tiles={selectedTiles} start={start} end={end} />
+          <WorkspaceAnalytics indexId={activeLayer?.id} units={activeLayer?.units} frequency={frequency} tiles={selectedTiles} start={start} end={end} />
         </div>
 
         <div className="explorer-caption">

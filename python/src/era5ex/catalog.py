@@ -445,6 +445,9 @@ class Catalog:
             frequencies=_strings(frequency),
             metrics=_strings(metric),
             unit=str(_first(row, "unit", "units", default="")),
+            recombines_to_annual_by=str(
+                _first(row, "recombines_to_annual_by", "recombination", default="")
+            ),
             raw=dict(row),
         )
 
@@ -461,6 +464,9 @@ class Catalog:
             frequencies=tuple(dict.fromkeys((*previous.frequencies, *current.frequencies))),
             metrics=tuple(dict.fromkeys((*previous.metrics, *current.metrics))),
             unit=previous.unit or current.unit,
+            recombines_to_annual_by=(
+                previous.recombines_to_annual_by or current.recombines_to_annual_by
+            ),
             raw={**current.raw, **previous.raw},
         )
 

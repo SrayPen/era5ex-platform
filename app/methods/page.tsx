@@ -5,7 +5,7 @@ import { SiteHeader } from "../components/SiteHeader";
 export const metadata: Metadata = {
   title: "Methods",
   description:
-    "Definitions, temporal semantics, recombination rules, and release caveats for ERA5—EX.",
+    "Definitions, temporal semantics, recombination rules, and release caveats for ERA5-EX.",
 };
 
 const definitionClasses = [
@@ -26,7 +26,7 @@ export default function MethodsPage() {
         <p className="eyebrow">Methods · release 1.0</p>
         <h1>Time scale is part of the definition.</h1>
         <p>
-          ERA5—EX keeps the monthly and annual collections in one catalogue
+          ERA5-EX keeps the monthly and annual collections in one catalogue
           while preserving their different statistical meanings.
         </p>
       </section>

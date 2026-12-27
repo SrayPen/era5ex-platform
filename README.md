@@ -1,5 +1,22 @@
 # ERA5—EX platform
 
+## Current LAN atlas
+
+The read-only globe and unified workspace are deployed on the `sernia` laptop:
+`http://192.168.11.95:8510` (LAN access only).
+
+The globe marks all 162 planning-grid centres. Charts include 66 monthly and 34
+annual layers for 1950–2025, sampled from the real NetCDF at each grid centre.
+They are point samples, not area means. Raw files, downloads and exports are
+blocked by the server. Contact: pengshilei@isa.ac.cn.
+
+The globe now supports monthly spatial overlays, index/month selection, and
+linked 12-month or full-record point curves. Display rasters sample the original
+0.1° cells on a 1° grid and use a fixed colour scale across months. The paper is
+cited throughout the atlas: https://doi.org/10.1038/s41597-026-08312-x.
+
+Operational details are in `maintenance-guide/05_内网只读部署.md`.
+
 An Environment90m-inspired catalogue, spatial planner, and Python client for
 the ERA5—EX annual and monthly extreme-climate datasets.
 
@@ -99,3 +116,8 @@ Before switching remote downloads on:
 The dataset record is [ERA5—EX Dataset v1.0, Figshare version
 3](https://doi.org/10.6084/m9.figshare.31812172.v3), licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Modification and maintenance
+
+The dedicated Chinese operation guide and helper scripts are in
+[`maintenance-guide/`](maintenance-guide/README.md).

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-26T06:38:20Z",
+  "tables": {
+    "indices": {
+      "file": "indices.parquet",
+      "rows": 66,
+      "bytes": 6451
+    },
+    "tiles": {
+      "file": "tiles.parquet",
+      "rows": 162,
+      "land_tiles": 54,
+      "bytes": 3889
+    },
+    "annual": {
+      "file": "annual.parquet",
+      "rows": 134758,
+      "bytes": 295632
+    },
+    "monthly": {
+      "file": "monthly.parquet",
+      "rows": 2473727,
+      "bytes": 3373489
+    }
+  }
+}

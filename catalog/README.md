@@ -2,7 +2,7 @@
 
 The public catalog is generated, not hand-edited. Scientific membership,
 frequency availability, recombination rules, event names, and periods are read
-from `Analysis_monthly/code/config.py`; labels and prose definitions live in
+from `ERA5EX_monthly_preprint/code/config.py`; labels and prose definitions live in
 `catalog/metadata.py`; real merged NetCDF names and byte sizes are discovered
 from the annual and monthly output directories.
 

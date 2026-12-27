@@ -2,7 +2,7 @@
 """Generate the ERA5-EX public catalog from science config and real assets.
 
 The script uses only the Python standard library.  It imports the project's
-lightweight ``Analysis_monthly/code/config.py`` for the authoritative index
+lightweight ``ERA5EX_monthly_preprint/code/config.py`` for the authoritative index
 sets and recombination rules, then inventories the annual and monthly merged
 NetCDF directories.  Absolute input paths are never written to public JSON.
 """
@@ -10,6 +10,8 @@ NetCDF directories.  Absolute input paths are never written to public JSON.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import os
 import importlib.util
 import json
 import sys
@@ -31,7 +33,7 @@ from catalog.metadata import (  # noqa: E402
 )
 
 
-DEFAULT_CONFIG = WORKSPACE_ROOT / "Analysis_monthly" / "code" / "config.py"
+DEFAULT_CONFIG = WORKSPACE_ROOT / "ERA5EX_monthly_preprint" / "code" / "config.py"
 DEFAULT_ANNUAL = (
     WORKSPACE_ROOT
     / "Analysis_revision_v1"
@@ -39,7 +41,7 @@ DEFAULT_ANNUAL = (
     / "ERA5-EX Dataset"
 )
 DEFAULT_MONTHLY = (
-    WORKSPACE_ROOT / "Analysis_monthly" / "outputs_global" / "merged"
+    WORKSPACE_ROOT / "ERA5EX_monthly_preprint" / "data" / "merged"
 )
 DEFAULT_OUTPUT = PLATFORM_ROOT / "public" / "catalog"
 
@@ -342,17 +344,79 @@ def _expected_filename(
     )
 
 
+def resolve_href(storage_key: str, base_url: str | None) -> str | None:
+    """Absolute download URL, or None when no serving endpoint is configured.
+
+    `storage_key` is the stable part of a file's identity; the host is not. The
+    catalog is generated before a host is chosen, so href stays null and every
+    consumer must treat "listed" and "downloadable" as separate facts. Supplying
+    a base URL later turns the same catalog into a working one without changing
+    anything else.
+    """
+    if not base_url:
+        return None
+    return base_url.rstrip("/") + "/" + storage_key.lstrip("/")
+
+
+def _digest_cache_path(output_dir: Path) -> Path:
+    """Kept OUT of the published directory.
+
+    The cache is keyed by absolute local path, and this module promises that
+    absolute input paths never reach public JSON. Writing it beside the catalog
+    would have shipped the generating machine's filesystem layout."""
+    return PLATFORM_ROOT / ".sha256-cache.json"
+
+
+def _load_digest_cache(path: Path) -> dict[str, Any]:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def file_sha256(path: Path, cache: dict[str, Any] | None) -> str:
+    """SHA-256 of a file, cached on (size, mtime).
+
+    The release is ~62 GB, so hashing it on every catalog regeneration would be
+    minutes of pointless I/O. Size alone cannot detect silent corruption - a
+    flipped byte keeps the length - so the digest is worth computing once and
+    reusing until the file actually changes.
+    """
+    stat = path.stat()
+    key = str(path)
+    signature = [stat.st_size, int(stat.st_mtime)]
+    if cache is not None:
+        hit = cache.get(key)
+        if hit and hit.get("signature") == signature:
+            return str(hit["sha256"])
+
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 22), b""):
+            digest.update(block)
+    value = digest.hexdigest()
+    if cache is not None:
+        cache[key] = {"signature": signature, "sha256": value}
+    return value
+
+
 def _file_record(
     layer: dict[str, Any],
     frequency: str,
     filename: str,
     directory: Path,
+    base_url: str | None = None,
+    digests: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     path = directory / filename
     present = path.is_file()
     size = path.stat().st_size if present else 0
     status = "ready" if present and size > 0 else "missing"
+    storage_key = f"global/{frequency}/{filename}"
+    href = resolve_href(storage_key, base_url)
+    checksum = file_sha256(path, digests) if status == "ready" else None
     return {
+        "sha256": checksum,
         "id": layer["availability"][frequency]["file_id"],
         "index_id": layer["id"],
         "layer_id": layer["id"],
@@ -364,9 +428,11 @@ def _file_record(
         "media_type": "application/x-netcdf",
         "bytes": size,
         "status": status,
-        "published": False,
-        "storage_key": f"global/{frequency}/{filename}",
-        "href": None,
+        # published means "a consumer can fetch it", which is stricter than
+        # "the file exists on the machine that generated this catalog"
+        "published": bool(href) and status == "ready",
+        "storage_key": storage_key,
+        "href": href,
     }
 
 
@@ -375,6 +441,8 @@ def _files_catalog(
     layers: list[dict[str, Any]],
     annual_dir: Path,
     monthly_dir: Path,
+    base_url: str | None = None,
+    digests: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     records = []
     expected_paths: set[Path] = set()
@@ -384,7 +452,9 @@ def _files_catalog(
             if filename is None:
                 continue
             expected_paths.add(directory / filename)
-            records.append(_file_record(layer, frequency, filename, directory))
+            records.append(
+                _file_record(layer, frequency, filename, directory, base_url, digests)
+            )
 
     excluded = []
     for frequency, directory in (("annual", annual_dir), ("monthly", monthly_dir)):
@@ -424,9 +494,9 @@ def _files_catalog(
     return {
         **_dataset_fields(),
         "generated_from": [
-            "Analysis_monthly/code/config.py",
+            "ERA5EX_monthly_preprint/code/config.py",
             "Analysis_revision_v1/outputs/ERA5-EX Dataset",
-            "Analysis_monthly/outputs_global/merged",
+            "ERA5EX_monthly_preprint/data/merged",
         ],
         "files": records,
         "excluded_files": excluded + unexpected,
@@ -597,10 +667,12 @@ def build_catalogs(
     config_path: Path,
     annual_dir: Path,
     monthly_dir: Path,
+    base_url: str | None = None,
+    digests: dict[str, Any] | None = None,
 ) -> dict[str, dict[str, Any]]:
     config = _load_config(config_path)
     layers = _single_layers(config) + _compound_layers(config)
-    files = _files_catalog(config, layers, annual_dir, monthly_dir)
+    files = _files_catalog(config, layers, annual_dir, monthly_dir, base_url, digests)
     availability = _availability_catalog(layers)
     indices = {
         **_dataset_fields(),
@@ -626,13 +698,31 @@ def main() -> int:
     parser.add_argument("--monthly-dir", type=Path, default=DEFAULT_MONTHLY)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument(
+        "--base-url",
+        default=os.environ.get("ERA5EX_DATA_BASE_URL"),
+        help=(
+            "Root URL that serves the NetCDF assets, e.g. "
+            "https://example.org/era5ex. Files are addressed as "
+            "<base-url>/<storage_key>. Omit it and every href stays null, "
+            "which is the honest state until a host exists."
+        ),
+    )
+    parser.add_argument(
         "--allow-missing",
         action="store_true",
         help="Write a development catalog even when expected assets are missing.",
     )
     args = parser.parse_args()
 
-    catalogs = build_catalogs(args.config, args.annual_dir, args.monthly_dir)
+    cache_path = _digest_cache_path(args.output)
+    digests = _load_digest_cache(cache_path)
+    before = len(digests)
+    catalogs = build_catalogs(
+        args.config, args.annual_dir, args.monthly_dir, args.base_url, digests
+    )
+    args.output.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(json.dumps(digests, indent=1), encoding="utf-8")
+    print(f"sha256: {len(digests)} cached ({len(digests) - before} newly computed)")
     missing = catalogs["files.json"]["summary"]["missing"]
     if missing and not args.allow_missing:
         raise SystemExit(

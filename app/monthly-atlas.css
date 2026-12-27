@@ -1,0 +1,54 @@
+.monthly-atlas .earth-layout { grid-template-columns:328px 1fr; min-height:680px; height:calc(100svh - 200px); max-height:930px; grid-template-rows:minmax(0,1fr) auto; }
+.monthly-atlas .earth-intro { padding-top:18px; pointer-events:auto; max-width:328px; }
+.monthly-atlas .earth-intro h1 { font-size:clamp(46px,4vw,62px); margin:14px 0; }
+.monthly-atlas .earth-description { font-size:12px; line-height:1.6; }
+.map-controls { margin-top:18px; }
+.map-control { display:block; margin-bottom:12px; }
+.map-control>span { display:block; color:#8eaaa8; font:8px var(--font-geist-mono),monospace; letter-spacing:.12em; margin-bottom:6px; }
+.map-control select,.map-month-controls input { color:#e3eadd; border:1px solid #54747366; background:#102125; font-size:11px; height:36px; border-radius:0; min-width:0; width:100%; padding:0 10px; color-scheme:dark; }
+.map-control select { text-overflow:ellipsis; }
+.map-control option,.map-control optgroup { background:#102125; color:#e3eadd; }
+.map-month-controls { display:grid; grid-template-columns:36px 1fr 36px; }
+.map-month-controls input { border-inline:0; text-align:center; }
+.map-month-controls button { border:1px solid #54747366; background:#102125; color:#c9d8c6; font-size:15px; }
+.map-month-controls button:disabled { opacity:.35; cursor:default; }
+.map-month-controls button:hover:not(:disabled) { background:#28443f; }
+.month-playback { display:flex; align-items:center; gap:12px; margin:1px 0 6px; }
+.month-play-toggle { display:flex; justify-content:center; align-items:center; gap:9px; flex:1; min-height:32px; border:1px solid #bed1b3; color:#102725; background:#bed1b3; font-size:11px; }
+.month-play-toggle[aria-pressed="true"] { color:#edd2a0; background:#24443d; border-color:#749d83; }
+.month-play-toggle:hover { filter:brightness(1.1); }.month-play-toggle>span {font-size:11px;}
+.month-speed {display:flex;align-items:center;gap:8px;color:#9bb7a8;font-size:10px;}
+.month-speed select {height:32px;width:66px;background:#102125;color:#d5dfc7;border:1px solid #54747388;border-radius:0;padding:0 7px;color-scheme:dark;font-size:11px;}
+.playback-meta {display:flex;justify-content:space-between;margin-bottom:10px;color:#73958a;font:7px var(--font-geist-mono),monospace;}
+.month-slider { width:100%; height:14px; accent-color:#c4d6b8; margin:0; cursor:ew-resize; }
+.month-timeline-labels { display:flex; justify-content:space-between; margin-top:3px; color:#658780; font:7px var(--font-geist-mono),monospace; }
+.month-timeline-labels strong { color:#c9d5bd; font-weight:450; }
+.map-legend { margin-top:14px; }
+.map-legend-heading,.map-legend-values { display:flex; justify-content:space-between; align-items:center; color:#9db5a9; font:8px var(--font-geist-mono),monospace; }
+.map-legend-heading>span:last-child { font-size:6px; color:#75978b; }
+.map-colour-ramp { height:7px; background:#2d4947; margin:6px 0; }
+.map-legend-values { font-size:8px; }.missing-key { display:flex; align-items:center; gap:5px; font-size:7px; color:#75958a; }.missing-key i { width:6px;height:6px;display:inline-block;background:#34454b; }
+.map-state { font:9px var(--font-geist-mono),monospace; color:#c9c294; margin:10px 0 0; min-height:13px; }
+.map-resolution-note { color:#7c9b91; font-size:8px; margin:5px 0 0; }
+.monthly-atlas .earth-selection { width:328px; margin-top:17px; padding:11px 0 0; }
+.monthly-atlas .grid-jump { margin-top:5px; }.monthly-atlas .grid-jump select { font-size:13px; padding-block:5px; }.monthly-atlas .selected-boundary { font-size:8px; margin:3px 0 8px; }
+.profile-open { border:0; background:transparent; color:#d4d1a5; font-size:9px; padding:3px 0; }
+.earth-workspace-link { color:#8db5a1; font-size:9px; text-decoration:underline; text-underline-offset:3px; }
+.earth-layer-label { position:absolute; right:8%; top:10%; display:flex; flex-direction:column; gap:4px; color:#d0d9c4; font-family:var(--font-geist-mono),monospace; text-align:right; pointer-events:none; }.earth-layer-label strong { font-size:11px;font-weight:400; }.earth-layer-label span { font-size:9px;color:#8eae9d; }
+.monthly-atlas .earth-marker span { opacity:0; }.monthly-atlas .earth-marker:hover span,.monthly-atlas .earth-marker:focus-visible span,.monthly-atlas .earth-marker.is-selected span { opacity:1; }.monthly-atlas .earth-marker i { background:#dde4d2; box-shadow:0 0 3px #102326; }
+.earth-profile { position:absolute; right:16px; bottom:57px; width:min(460px,calc(100% - 365px),calc(100vw - 32px)); max-width:calc(100vw - 32px); z-index:20; background:rgba(8,14,22,0.92); border:1px solid rgba(147,197,253,0.28); box-shadow:0 14px 55px #0009; backdrop-filter:blur(12px); }
+.profile-toolbar { display:flex; justify-content:space-between; align-items:center; padding:4px 12px 4px 16px; color:#afc5ae; font:8px var(--font-geist-mono),monospace; letter-spacing:.06em; border-bottom:1px solid #55766866; }
+.profile-toolbar>button { border:0; background:transparent; color:#c9d3b9; font-size:24px; width:30px; height:30px; }
+.profile-period { display:flex; gap:4px; padding:9px 16px 0; }.profile-period button { border:1px solid #4d6a5e; background:transparent; color:#94b39f; font-size:9px; padding:5px 9px; }.profile-period button.is-active { color:#102726; background:#bfd2b4; border-color:#bfd2b4; }
+.earth-profile .series-panel { border:0; background:transparent; padding:12px 16px 14px; }.earth-profile .series-kicker { display:none; }.earth-profile .series-heading h3 { font-size:15px; }.earth-profile .series-heading h3>span { font-size:10px; }.earth-profile .series-tile select { padding:5px; font-size:9px; }
+.earth-profile .series-chart { margin-top:10px; min-height:0; }.earth-profile .series-chart text { font-size:19px; }.earth-profile .series-meta { font-size:8px; }.earth-profile .series-note { font-size:8px; margin-top:12px; padding-top:9px; line-height:1.5; }.earth-profile .series-message { min-height:80px; font-size:11px; }
+.paper-citation { font-size:11px; line-height:1.6; color:#91a89e; }.paper-citation a { text-decoration:underline;text-underline-offset:3px; }.paper-citation summary { cursor:pointer; font-size:9px; }.paper-reference { margin:10px 0 14px; max-width:1100px; }.earth-contact>.paper-citation { text-align:right; max-width:70%; }.earth-contact .paper-reference { text-align:left; font-size:10px; color:#a5b8a7; }
+@media(min-width:1600px) { .monthly-atlas .earth-layout {grid-template-columns:365px 1fr;}.monthly-atlas .earth-intro,.monthly-atlas .earth-selection {width:350px;max-width:350px;} }
+@media(max-width:1050px) and (min-width:761px) { .monthly-atlas .earth-layout {grid-template-columns:290px 1fr;}.monthly-atlas .earth-intro,.monthly-atlas .earth-selection {max-width:280px;width:280px;}.earth-profile {width:min(420px,calc(100% - 310px));}.monthly-atlas .earth-stage {right:-75px;} }
+@media(max-width:760px) {
+  .monthly-atlas .earth-layout { min-height:0; height:auto; max-height:none; display:flex; }.monthly-atlas .earth-intro {max-width:none;width:100%;padding-top:28px;}.monthly-atlas .earth-intro h1 {font-size:clamp(46px,12vw,68px);margin:18px 0;}.monthly-atlas .earth-description {font-size:12px;}
+  .map-controls {margin-top:20px;}.map-control select,.map-month-controls input {font-size:12px;height:40px;}.map-month-controls {grid-template-columns:40px 1fr 40px;}.month-timeline-labels {font-size:8px;}.map-legend-heading {font-size:9px;}.map-legend-heading>span:last-child {font-size:7px;}.map-legend-values {font-size:9px;}.map-resolution-note {font-size:9px;}
+  .month-play-toggle,.month-speed select {min-height:40px;font-size:12px;}.month-speed {font-size:11px;}.playback-meta {font-size:8px;margin-bottom:12px;}
+  .monthly-atlas .earth-stage {margin-top:16px;}.monthly-atlas .earth-selection {width:100%;max-width:none;margin-top:0;padding-top:14px;}.monthly-atlas .grid-jump select {font-size:16px;}.monthly-atlas .selected-boundary {font-size:9px;}.profile-open,.earth-workspace-link {font-size:11px;}.earth-layer-label {right:7%;top:7%;}
+  .earth-profile {position:relative;order:5;right:auto;bottom:auto;width:100%;margin-top:22px;}.earth-profile .series-chart text {font-size:23px;}.earth-profile .series-note {font-size:9px;}.earth-profile .series-meta {font-size:8px;}.earth-contact>.paper-citation {max-width:100%;text-align:left;}.earth-contact .paper-citation summary {font-size:8px;}
+}

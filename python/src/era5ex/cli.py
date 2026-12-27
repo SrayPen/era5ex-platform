@@ -70,6 +70,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Local release root containing manifest storage_key paths or basenames",
     )
+    parser.add_argument(
+        "--data-base-url",
+        help="Base URL for data files, joined to each storage_key. Overridden by an "
+        "href already in the catalog; falls back to $ERA5EX_DATA_BASE_URL",
+    )
     parser.add_argument("--timeout", type=float, default=30.0, help="Network timeout in seconds")
     commands = parser.add_subparsers(dest="command", required=True)
 
@@ -108,6 +113,7 @@ def _client(args: argparse.Namespace) -> Client:
         release=args.release,
         cache_dir=args.cache_dir,
         local_root=args.local_root,
+        data_base_url=args.data_base_url,
         timeout=args.timeout,
     )
 

@@ -310,6 +310,7 @@ class Client:
         release: str | None = None,
         cache_dir: str | os.PathLike[str] | None = None,
         local_root: str | os.PathLike[str] | None = None,
+        data_base_url: str | None = None,
         timeout: float = 30.0,
     ) -> None:
         if catalog_url is not None and catalog is not None:
@@ -318,6 +319,9 @@ class Client:
         self.release = release
         self.cache_dir = Path(cache_dir).expanduser() if cache_dir else _default_cache_dir()
         self.local_root = Path(local_root).expanduser() if local_root is not None else None
+        # Endpoint serving <data_base_url>/<storage_key>. Lets a catalog whose
+        # href is still null be used against any mirror, without regenerating it.
+        self.data_base_url = data_base_url or os.environ.get("ERA5EX_DATA_BASE_URL")
         self.timeout = float(timeout)
         self._catalog: Catalog | None = None
 
@@ -624,25 +628,46 @@ class Client:
             f"Local asset for {asset.index} was not found below {root}; checked {searched}"
         )
 
+    def _remote_url(self, asset: FileAsset) -> str | None:
+        """The asset's URL, from the catalog or from a configured endpoint.
+
+        A catalog is generated before a host is chosen, so ``href`` may be null
+        even where the file exists and is served somewhere. ``storage_key`` is
+        the stable part of a file's identity, so a client pointed at a base URL
+        can address the same catalog against any mirror.
+        """
+        if asset.url:
+            return asset.url
+        if self.data_base_url and asset.storage_key:
+            return (self.data_base_url.rstrip("/") + "/"
+                    + asset.storage_key.lstrip("/"))
+        return None
+
     def _asset_source(
         self,
         asset: FileAsset,
         *,
         local_root: str | os.PathLike[str] | None = None,
     ) -> str:
+        remote = self._remote_url(asset)
         try:
             local_path = self._local_asset_path(asset, local_root=local_root)
         except DownloadError:
-            if asset.url:
-                return asset.url
+            if remote:
+                return remote
             raise
         if local_path is not None:
             return str(local_path)
-        if asset.url:
-            return asset.url
+        if remote:
+            return remote
+        name = asset.filename or asset.storage_key or "unnamed"
         raise DownloadError(
-            f"Asset {asset.index!r} ({asset.filename or asset.storage_key or 'unnamed'}) has no "
-            "public href. Provide local_root=... for a staged release, or publish the asset first."
+            f"Asset {asset.index!r} ({name}) is listed in the catalog but has "
+            "no source. A null href means no public endpoint has been connected "
+            "yet -- being listed and being downloadable are separate facts. "
+            "Either pass data_base_url=... (or set ERA5EX_DATA_BASE_URL) to a "
+            "server hosting <base>/<storage_key>, pass local_root=... to read a "
+            "staged copy from disk, or obtain the published dataset from its DOI."
         )
 
     def _download_one(

@@ -52,7 +52,7 @@
       },
       "available_layers": 34,
       "ready_files": 34,
-      "ready_bytes": 5880783902,
+      "ready_bytes": 5884531852,
       "compound_scope": "event_days_only"
     },
     {
@@ -95,7 +95,7 @@
       },
       "available_layers": 66,
       "ready_files": 66,
-      "ready_bytes": 56060284276,
+      "ready_bytes": 56060855918,
       "compound_scope": "days_count_and_within_month_durations"
     }
   ],

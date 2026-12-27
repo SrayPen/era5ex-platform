@@ -78,6 +78,10 @@ def test_unpublished_ready_asset_plans_and_uses_local_root(tmp_path: Path):
     result = client.download(plan, tmp_path / "output")
     assert result.paths[0].read_bytes() == content
 
-    without_stage = Client(catalog)
-    with pytest.raises(DownloadError, match="no public href"):
+    # No staged copy and no endpoint: the asset is listed but not fetchable.
+    # data_base_url is forced to None so an ERA5EX_DATA_BASE_URL in the ambient
+    # environment cannot make this pass for the wrong reason.
+    without_stage = Client(catalog, data_base_url=None)
+    without_stage.data_base_url = None
+    with pytest.raises(DownloadError, match="has no source"):
         without_stage.download(without_stage.plan_download("TXx"), tmp_path / "other")

@@ -8,12 +8,18 @@
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build",
+    "build:pages": "node scripts/build-pages.mjs",
     "start": "vinext start",
-    "test": "npm run build && node --test tests/rendered-html.test.mjs",
+    "test": "npm run build && node --test tests/rendered-html.test.mjs tests/readonly-server.test.mjs tests/globe-projection.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "duckdb:sync": "node scripts/sync-duckdb-assets.mjs",
+    "duckdb:data": "python scripts/build_duckdb_parquet.py",
+    "start:lan": "node server/read-only-server.mjs",
+    "start:cloudrun": "node server/cloudrun-static.mjs"
   },
   "dependencies": {
+    "@duckdb/duckdb-wasm": "^1.33.1-dev57.0",
     "drizzle-orm": "0.45.2",
     "next": "16.2.6",
     "react": "19.2.6",

@@ -1,7 +1,7 @@
 """Curated, human-readable metadata used by ``scripts/generate_catalog.py``.
 
 Scientific membership, recombination rules, periods, and compound event names
-come from ``Analysis_monthly/code/config.py`` at generation time.  This module
+come from ``ERA5EX_monthly_preprint/code/config.py`` at generation time.  This module
 only supplies labels and definitions that are awkward to recover from code.
 """
 
@@ -26,7 +26,7 @@ DATASET = {
 
 
 # id -> title, canonical definition, units, theme.  The thresholds and strict
-# comparison operators intentionally mirror Analysis_monthly/code/monthly_*.py.
+# comparison operators intentionally mirror ERA5EX_monthly_preprint/code/monthly_*.py.
 SINGLE_INDICES = {
     "FD": {
         "title": "Frost days",
