@@ -26,8 +26,9 @@ export function EarthLanding({ tiles,indices }: { tiles: GlobeTile[]; indices:Mo
   const [paused,setPaused]=useState(false);
   const [fallback,setFallback]=useState(false);
   const [reducedMotion,setReducedMotion]=useState(false);
-  const [layerImageError,setLayerImageError]=useState("");
-  const map=useMonthlyMap(index,month,playing&&pageVisible);
+  const [layerError,setLayerError]=useState<{key:string;message:string}|null>(null);
+  const map=useMonthlyMap(index,month,playing&&pageVisible,()=>setPlaying(false));
+  const layerImageError=layerError&&layerError.key===map.frame?.key?layerError.message:"";
   const active=indices.find(item=>item.id===index)!;
   const selected=tiles.find(tile=>tile.id===selectedId) ?? tiles[0];
   const canvasRef=useRef<HTMLCanvasElement>(null);
@@ -51,7 +52,6 @@ export function EarthLanding({ tiles,indices }: { tiles: GlobeTile[]; indices:Mo
     const timer=window.setTimeout(()=>{if(!document.hidden)setMonth(current=>nextMonth(current));},1000/playbackSpeed);
     return()=>window.clearTimeout(timer);
   },[playing,pageVisible,map.ready,index,month,playbackSpeed]);
-  useEffect(()=> {if(map.error||layerImageError)setPlaying(false);},[map.error,layerImageError]);
   useEffect(()=> {
     if(showCurve&&window.matchMedia("(max-width:760px)").matches)profileRef.current?.scrollIntoView({block:"nearest",behavior:reducedMotion?"auto":"smooth"});
   },[showCurve,selectedId,reducedMotion]);
@@ -143,9 +143,18 @@ export function EarthLanding({ tiles,indices }: { tiles: GlobeTile[]; indices:Mo
     return()=>{cancelAnimationFrame(frame);window.removeEventListener("scroll",onScroll);canvas.removeEventListener("webglcontextlost",lost);renderer?.dispose();rendererRef.current=null;};
   },[]);
   useEffect(()=> {
-    if(!map.frame)return;
-    try {rendererRef.current?.setMap(map.frame.image,map.frame.key);setLayerImageError("");}
-    catch {setLayerImageError("The spatial layer could not be displayed. Try another month.");}
+    const frame=map.frame;
+    if(!frame)return;
+    let cancelled=false;
+    try {rendererRef.current?.setMap(frame.image,frame.key);}
+    catch {
+      queueMicrotask(()=> {
+        if(cancelled)return;
+        setLayerError({key:frame.key,message:"The spatial layer could not be displayed. Try another month."});
+        setPlaying(false);
+      });
+    }
+    return()=>{cancelled=true;};
   },[map.frame]);
   useEffect(()=> {
     if(paused||reducedMotion)return;

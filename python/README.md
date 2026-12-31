@@ -10,19 +10,14 @@ availability differences between monthly and yearly products.
 
 ## Install
 
-From this directory:
-
 ```bash
-python -m pip install .
+python -m pip install "era5ex[xarray] @ git+https://github.com/SrayPen/era5ex.git"
 ```
 
-Install xarray/NetCDF support for `Client.open()` and `Client.point()`:
+The `xarray` extra is needed for `Client.open()`, `Client.point()`, and
+`to_annual()`.
 
-```bash
-python -m pip install ".[xarray]"
-```
-
-For development:
+For development, from a clone of the repository:
 
 ```bash
 python -m pip install -e ".[test,xarray]"
@@ -32,12 +27,39 @@ pytest
 Python 3.10 or newer is required. Discovery, planning, downloading, and the
 CLI otherwise use only the Python standard library.
 
-## Quick start
+## Data
+
+The package reads the file list (`catalog/`) from this repository. The NetCDF
+files are not downloaded automatically. Download them first:
+
+- monthly dataset: Science Data Bank, https://doi.org/10.57760/sciencedb.01h3n
+- annual dataset: Figshare, https://doi.org/10.6084/m9.figshare.31812172
+
+Put the files in one folder and pass it as `local_root`. Please cite the dataset
+that you use. The data are licensed CC BY 4.0 and the code is licensed MIT.
+
+## Example
+
+Annual TX90p of 2022, in %, for the grid cell nearest to Changsha, China, from
+`TX90p_monthly.nc` in the folder `ERA5-EX_Monthly`:
+
+```python
+from era5ex import Client, to_annual
+
+client = Client(local_root="ERA5-EX_Monthly")
+plan = client.plan_download(index="TX90p", frequency="monthly")
+print(plan.file_count, plan.total_bytes)            # 1 1188858700
+tx90p = client.point(112.98, 28.19, plan=plan)["TX90p"]
+annual = to_annual(tx90p)
+print(round(annual.sel(year=2022).item(), 1))       # 23.8
+```
+
+## Selecting data
 
 ```python
 from era5ex import Client
 
-client = Client(release="era5-ex-monthly-v1")
+client = Client(release="era5-ex-monthly-v1", local_root="ERA5-EX_Monthly")
 
 for item in client.list_indices(frequency="monthly", family="single"):
     print(item.id, item.label, item.metrics)
@@ -50,10 +72,7 @@ plan = client.plan_download(
 )
 
 print(plan.file_count, plan.total_bytes, plan.urls)
-result = client.download(plan, "./data")
-print(result.paths)
-
-ds = client.open(plan)  # downloads/reuses cache, then returns xarray.Dataset
+ds = client.open(plan)  # opens the local files, returns xarray.Dataset
 series = client.point(
     116.4,
     39.9,

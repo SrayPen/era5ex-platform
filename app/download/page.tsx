@@ -101,7 +101,7 @@ client = Client(local_root="/mnt/era5ex")`}</code>
               byte count, and the client verifies both before accepting a file.
               Size alone cannot see corruption that preserves length — a single
               flipped byte keeps the file exactly as long — so the digest is what
-              actually protects a 62 GB transfer.
+              actually protects a 71 GB transfer.
             </p>
           </section>
 

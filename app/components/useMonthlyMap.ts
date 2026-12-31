@@ -1,5 +1,5 @@
 "use client";
-import { useEffect,useState } from "react";
+import { useEffect,useRef,useState } from "react";
 import { IS_STATIC_EXPORT } from "../lib/base-path";
 import { nextMonth } from "./monthly-timeline";
 
@@ -39,11 +39,14 @@ function loadFrame(index:string,month:string):Promise<MapFrame> {
   return request;
 }
 
-export function useMonthlyMap(index:string,month:string,prefetch=false) {
+export function useMonthlyMap(index:string,month:string,prefetch=false,onError?:()=>void) {
   const [legends,setLegends]=useState<MapLegend[]>([]);
   const [state,setState]=useState<{key:string;frame:MapFrame|null;loading:boolean;error:string}>({key:"",frame:null,loading:true,error:""});
   const [revision,setRevision]=useState(0);
+  const onErrorRef=useRef(onError);
+  useEffect(()=>{onErrorRef.current=onError;},[onError]);
   const key=`${index}/${month}`;
+  const requestKey=`${key}#${revision}`;
   useEffect(()=>{
     if (IS_STATIC_EXPORT) return;
     const controller=new AbortController();
@@ -56,19 +59,21 @@ export function useMonthlyMap(index:string,month:string,prefetch=false) {
   useEffect(()=>{
     if (IS_STATIC_EXPORT) return;
     let disposed=false;
-    setState(previous=>({...previous,key,loading:true,error:""}));
     const timer=window.setTimeout(()=> {
-      loadFrame(index,month).then(frame=> {if(!disposed)setState({key,frame,loading:false,error:""});}).catch(reason=> {
-        if(!disposed)setState(previous=>({...previous,key,loading:false,error:reason.name==="AbortError"?"Spatial preview timed out. Press play to retry.":reason.message}));
+      loadFrame(index,month).then(frame=> {if(!disposed)setState({key:requestKey,frame,loading:false,error:""});}).catch(reason=> {
+        if(!disposed) {
+          setState(previous=>({...previous,key:requestKey,loading:false,error:reason.name==="AbortError"?"Spatial preview timed out. Press play to retry.":reason.message}));
+          onErrorRef.current?.();
+        }
       });
     },frames.has(key)?0:120);
     return()=>{disposed=true;clearTimeout(timer);};
-  },[key,index,month,revision]);
-  const loading=IS_STATIC_EXPORT?false:(state.key!==key||state.loading);
+  },[key,requestKey,index,month]);
+  const loading=IS_STATIC_EXPORT?false:(state.key!==requestKey||state.loading);
   const ready=IS_STATIC_EXPORT?false:(!loading&&!state.error&&state.frame?.key===key);
   useEffect(()=> {
     if(!prefetch||!ready)return;
     for(const offset of [1,2])void loadFrame(index,nextMonth(month,offset)).catch(()=>{});
   },[index,month,prefetch,ready]);
-  return {frame:state.frame,url:state.frame?.url??null,ready,loading,error:state.key===key?state.error:"",legend:legends.find(layer=>layer.id===(state.frame?.index??index)),retry:()=>setRevision(value=>value+1)};
+  return {frame:state.frame,url:state.frame?.url??null,ready,loading,error:state.key===requestKey?state.error:"",legend:legends.find(layer=>layer.id===(state.frame?.index??index)),retry:()=>setRevision(value=>value+1)};
 }

@@ -638,6 +638,9 @@ def _collections_catalog(
         },
         {
             **base_collection,
+            "doi": "10.57760/sciencedb.01h3n",
+            "version_doi": "10.57760/sciencedb.01h3n",
+            "version_doi_url": "https://doi.org/10.57760/sciencedb.01h3n",
             "id": "era5-ex-monthly-v1",
             "title": "ERA5-EX monthly indices v1.0",
             "frequency": "monthly",

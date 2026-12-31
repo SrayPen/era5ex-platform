@@ -9,14 +9,11 @@ type Preview = { index:string; frequency:string; tile:string; longitude:number; 
 export function TimeSeries({index,frequency,tiles,start,end,highlightedMonth,compact=false}:{index?:string;frequency:string;tiles:string[];start:string;end:string;highlightedMonth?:string;compact?:boolean}) {
   const [selectedTile,setSelectedTile] = useState("h14v02");
   const tile = tiles.includes(selectedTile) ? selectedTile : tiles[0];
-  const [data,setData] = useState<Preview|null>(null);
-  const [error,setError] = useState("");
-  const [loading,setLoading] = useState(false);
+  const requestKey = index && tile ? `${index}|${frequency}|${tile}|${start}|${end}` : "";
+  const [result,setResult] = useState<{key:string;data:Preview|null;error:string}>({key:"",data:null,error:""});
   useEffect(() => {
-    setData(null); setError("");
     if (!index || !tile) return;
     const controller = new AbortController();
-    setLoading(true);
     const freq = frequency === "annual" ? "annual" : "monthly";
     const loadFromDuckDB = () =>
       queryPointSeries({ indexId: index, frequency: freq, tileId: tile, start, end });
@@ -32,22 +29,24 @@ export function TimeSeries({index,frequency,tiles,start,end,highlightedMonth,com
           return loadFromDuckDB();
         });
     promise.then(body => {
-      if (!controller.signal.aborted) setData(body);
+      if (!controller.signal.aborted) setResult({key:requestKey,data:body,error:""});
     }).catch(reason => {
-      if (reason?.name !== "AbortError" && !controller.signal.aborted) setError(reason.message ?? "Preview unavailable");
-    }).finally(() => {
-      if (!controller.signal.aborted) setLoading(false);
+      if (reason?.name !== "AbortError" && !controller.signal.aborted) setResult({key:requestKey,data:null,error:reason.message ?? "Preview unavailable"});
     });
     return () => controller.abort();
-  },[index,frequency,tile,start,end]);
+  },[index,frequency,tile,start,end,requestKey]);
+  const isCurrent = Boolean(requestKey) && result.key === requestKey;
+  const data = isCurrent ? result.data : null;
+  const error = isCurrent ? result.error : "";
+  const loading = Boolean(requestKey) && !isCurrent;
   const values = data?.samples.filter(item => item.value !== null).map(item => item.value as number) ?? [];
   const minimum = values.length ? Math.min(...values) : 0, maximum = values.length ? Math.max(...values) : 1;
   const range = maximum-minimum || 1;
-  let pen = false;
   const line = data?.samples.map((sample,i) => {
-    if (sample.value === null) {pen=false;return "";}
+    if (sample.value === null) return "";
     const x=90+i/Math.max(1,data.samples.length-1)*780, y=184-(sample.value-minimum)/range*146;
-    const command=`${pen?"L":"M"}${x.toFixed(2)},${y.toFixed(2)}`; pen=true; return command;
+    const isStart = i === 0 || data.samples[i - 1].value === null;
+    return `${isStart?"M":"L"}${x.toFixed(2)},${y.toFixed(2)}`;
   }).join(" ") ?? "";
   const highlighted=data?.samples.findIndex(sample=>sample.time===highlightedMonth) ?? -1;
   const highlightedValue=highlighted>=0?data?.samples[highlighted].value:null;

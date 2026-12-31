@@ -52,7 +52,7 @@
       },
       "available_layers": 34,
       "ready_files": 34,
-      "ready_bytes": 5884531852,
+      "ready_bytes": 6631026363,
       "compound_scope": "event_days_only"
     },
     {
@@ -77,9 +77,9 @@
         "spdx_id": "CC-BY-4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "doi": "10.6084/m9.figshare.31812172",
-      "version_doi": "10.6084/m9.figshare.31812172.v3",
-      "version_doi_url": "https://doi.org/10.6084/m9.figshare.31812172.v3",
+      "doi": "10.57760/sciencedb.01h3n",
+      "version_doi": "10.57760/sciencedb.01h3n",
+      "version_doi_url": "https://doi.org/10.57760/sciencedb.01h3n",
       "version": "1.0",
       "delivery": {
         "global_netcdf": "ready_for_publication",
@@ -95,7 +95,7 @@
       },
       "available_layers": 66,
       "ready_files": 66,
-      "ready_bytes": 56060855918,
+      "ready_bytes": 64423793351,
       "compound_scope": "days_count_and_within_month_durations"
     }
   ],

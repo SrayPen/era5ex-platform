@@ -16,7 +16,7 @@ from urllib.error import HTTPError
 from urllib.parse import unquote, urlparse
 from urllib.request import Request, urlopen
 
-from .catalog import Catalog, default_catalog_url
+from .catalog import _local_path_from_url, Catalog, default_catalog_url
 from .exceptions import (
     ChecksumError,
     DownloadError,
@@ -723,12 +723,10 @@ class Client:
         windows_path = bool(re.match(r"^[A-Za-z]:[\\/]", url))
         if parsed.scheme in {"", "file"} or windows_path:
             source = (
-                Path(unquote(parsed.path))
+                _local_path_from_url(url)
                 if parsed.scheme == "file" and not windows_path
                 else Path(url)
             )
-            if os.name == "nt" and parsed.scheme == "file" and re.match(r"^/[A-Za-z]:", str(source)):
-                source = Path(str(source)[1:])
             source = source.resolve()
             offset = partial.stat().st_size if resume and partial.exists() else 0
             if offset > source.stat().st_size:

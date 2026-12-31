@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-26T06:38:20Z",
+  "generated_at": "2026-12-31T18:53:04Z",
   "tables": {
     "indices": {
       "file": "indices.parquet",
@@ -15,13 +15,13 @@
     },
     "annual": {
       "file": "annual.parquet",
-      "rows": 134758,
-      "bytes": 295632
+      "rows": 134938,
+      "bytes": 333056
     },
     "monthly": {
       "file": "monthly.parquet",
-      "rows": 2473727,
-      "bytes": 3373489
+      "rows": 2477978,
+      "bytes": 3925471
     }
   }
 }

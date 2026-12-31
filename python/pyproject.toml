@@ -39,8 +39,8 @@ test = [
 era5ex = "era5ex.cli:main"
 
 [project.urls]
-Homepage = "https://era5-ex.org"
-Repository = "https://github.com/ERA5-EX/era5ex"
+Homepage = "https://era5ex-platform.cloud.run"
+Repository = "https://github.com/SrayPen/era5ex"
 
 [tool.setuptools]
 package-dir = { "" = "src" }

@@ -128,7 +128,8 @@ def test_generator_href_resolution() -> None:
 
     root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(root / "scripts"))
-    from generate_catalog import resolve_href
+    # The generator belongs to the portal and is not part of the package repository.
+    resolve_href = pytest.importorskip("generate_catalog").resolve_href
 
     assert resolve_href(STORAGE_KEY, None) is None
     assert resolve_href(STORAGE_KEY, "https://example.org/era5ex") == (

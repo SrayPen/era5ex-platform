@@ -17,7 +17,7 @@ from .models import FileAsset, IndexRecord
 from .tiles import parse_tile
 
 
-DEFAULT_CATALOG_URL = "https://era5-explorer.pengshilei10.chatgpt.site/catalog/"
+DEFAULT_CATALOG_URL = "https://raw.githubusercontent.com/SrayPen/era5ex/main/catalog/"
 CATALOG_ENV = "ERA5EX_CATALOG_URL"
 
 

@@ -26,7 +26,7 @@ inventory contains:
 - 66 logical layers: 26 single indices and 8 compound events × 5 measures;
 - 34 annual and 66 monthly NetCDF source assets;
 - 1950–2025 coverage on a global 0.1° grid;
-- 61,941,068,178 bytes (57.69 GiB) of validated source data;
+- 71,054,819,714 bytes (66.17 GiB) of validated source data;
 - a canonical 18 × 9, 20° planning grid (`h00v00` … `h17v08`);
 - two interrupted `.partial` files explicitly excluded from publication.
 
