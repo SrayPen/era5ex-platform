@@ -41,6 +41,11 @@ jobs:
             echo "base_path=/${REPO_NAME}" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Generate Cloudflare Worker runtime types
+        run: |
+          npm run build
+          npx wrangler types .openai/worker-runtime.d.ts --include-env=false --config dist/server/wrangler.json
+
       - name: Build static site with self-hosted DuckDB-Wasm
         env:
           GITHUB_PAGES: "1"
